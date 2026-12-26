@@ -6,7 +6,7 @@
 <title>နှုတ်ခွန်းဆက် Card Maker — TIP LAB mm</title>
 <meta name="description" content="နှစ်သစ်ကူး၊ ခရစ္စမတ်၊ သင်္ကြန်၊ သီတင်းကျွတ်၊ မွေးနေ့ နှုတ်ခွန်းဆက် card များကို အခမဲ့ ကိုယ်တိုင် လုပ်နိုင်ပါသည်။">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Pyidaungsu:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;700&family=Playfair+Display:ital,wght@0,700;1,700&family=Poppins:wght@400;600;700&family=Pyidaungsu:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--navy:#0b1e3a;--gold:#d4af37;--gold2:#f5d76e;--accent:#d4af37;--accent2:#f5d76e;--bg:#0e1626;--card:#16233c;--text:#f2f4f8;--muted:#a9b6cc;--line:#2a3c5e}
@@ -24,7 +24,7 @@ textarea{min-height:96px;resize:vertical}
 input[type=range]{width:100%;accent-color:var(--accent);height:36px}
 input[type=color]{width:64px;height:44px;border:1px solid var(--line);border-radius:8px;background:#0d1830;padding:2px}
 .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.themes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.themes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.themeGroup{grid-column:1/-1;font-weight:700;font-size:14px;color:var(--accent2);padding:10px 2px 2px;border-bottom:1px solid #ffffff26;margin-top:4px}
 .theme{height:78px;border-radius:12px;border:3px solid transparent;cursor:pointer;position:relative;transition:transform .15s,border-color .2s,box-shadow .15s}
 .theme:hover{transform:translateY(-2px)}
 .theme span{position:absolute;left:0;right:0;bottom:3px;text-align:center;font-size:12px;color:#fff;text-shadow:0 1px 3px #000}
@@ -47,15 +47,20 @@ footer a{color:var(--accent2)}
 .modeBtn{padding:15px 8px;font-size:17px;font-family:inherit;font-weight:700;border-radius:12px;cursor:pointer;background:#22355a;color:var(--text);border:2px solid var(--line)}
 .modeBtn.sel{background:linear-gradient(135deg,var(--accent2),var(--accent));color:#1a1405;border-color:var(--accent2)}
 .presetRow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-.presetBtn{padding:11px 9px;font-size:13.5px;font-family:inherit;line-height:1.45;text-align:left;border-radius:10px;cursor:pointer;background:#0d1830;color:var(--text);border:1px solid var(--line)}
+.presetBtn{padding:11px 9px;font-size:13.5px;font-family:inherit;line-height:1.45;text-align:left;border-radius:10px;cursor:pointer;background:#0d1830;color:var(--text);border:1px solid var(--line);white-space:pre-line}
 .presetBtn:hover{border-color:var(--accent)}
-.presetBtn{white-space:pre-line}
 .presetBtn.sel{border-color:var(--accent2);background:#22355a;box-shadow:inset 0 0 0 1px var(--accent2)}
 .langRow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 6px}
 .langRow .modeBtn{padding:12px 4px;font-size:16px;min-height:52px}
 .sizeRow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .sizeBtn{padding:12px 4px;font-size:15px;font-family:inherit;font-weight:700;border-radius:10px;cursor:pointer;background:#22355a;color:var(--text);border:2px solid var(--line)}
 .sizeBtn.sel{background:linear-gradient(135deg,var(--accent2),var(--accent));color:#1a1405;border-color:var(--accent2)}
+.textStyleGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:6px}
+@media(min-width:520px){.textStyleGrid{grid-template-columns:repeat(3,1fr)}}
+.tsBtn{padding:10px 8px;border-radius:10px;border:2px solid var(--line);background:#0d1830;color:var(--text);font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;text-align:center;line-height:1.35;transition:border-color .15s,background .15s,transform .12s}
+.tsBtn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.tsBtn.sel{border-color:var(--accent2);background:#22355a;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.tsBtn small{display:block;font-weight:400;font-size:11.5px;color:var(--muted);margin-top:2px}
 .actionGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .actionGrid .btn{margin-top:0}
 .shareRow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
@@ -64,9 +69,8 @@ footer a{color:var(--accent2)}
 @media(min-width:900px){.previewWrap{position:sticky;top:16px;align-self:start}}
 @media(max-width:899px){
  main{display:flex;flex-direction:column}
- .previewWrap{order:-1;position:sticky;top:6px;z-index:6;padding:10px 12px;box-shadow:0 10px 28px rgba(0,0,0,.5)}
- .previewWrap h2{font-size:15px;margin-bottom:6px}
- canvas#card{max-height:36vh;width:auto;max-width:100%}
+ .previewWrap{position:static;padding:16px}
+ canvas#card{width:100%;max-width:400px}
  .actionGrid{gap:8px;margin-top:8px}
  .actionGrid .btn{padding:11px 4px;font-size:14.5px}
  .viewOnly .previewWrap{position:static}
@@ -81,6 +85,8 @@ footer a{color:var(--accent2)}
 .uiToggle .modeBtn{min-height:56px;font-size:18px}
 body.wizardMode .editor{display:none}
 body.advancedMode .wizard{display:none}
+body.wizardMode:not(.wizFinal):not(.viewOnly) .previewWrap{display:none}
+body.viewOnly .previewWrap{display:block;position:static}
 .viewOnly .wizard,.viewOnly .uiToggleWrap{display:none}
 .wizProgress{height:12px;border-radius:8px;background:#0d1830;border:1px solid var(--line);overflow:hidden;margin:8px 0 6px}
 .wizProgressBar{height:100%;width:14.28%;border-radius:8px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}
@@ -106,7 +112,6 @@ body.advancedMode .wizard{display:none}
 .wizChip:hover{border-color:var(--accent)}
 .wizard input[type=file]{width:100%;padding:14px;font-size:16px;font-family:inherit;border-radius:10px;border:1px solid var(--line);background:#0d1830;color:var(--text)}
 @media(max-width:560px){.wizOcc{grid-template-columns:1fr 1fr}.wizard .themes{grid-template-columns:repeat(3,1fr)}}
-
 </style>
 </head>
 <body class="wizardMode">
@@ -172,10 +177,21 @@ body.advancedMode .wizard{display:none}
 <div class="themes" id="wizBgs"></div>
 <div class="row">
 <div style="flex:1"><label for="wizBgDim">နောက်ခံ အမှောင်</label>
-<input type="range" id="wizBgDim" min="0" max="100" value="70"></div>
+<input type="range" id="wizBgDim" min="0" max="100" value="30"></div>
 <div style="flex:1"><label for="wizBgBlur">နောက်ခံ မှုန်ဝါးမှု (Blur)</label>
-<input type="range" id="wizBgBlur" min="0" max="20" value="8"></div>
+<input type="range" id="wizBgBlur" min="0" max="20" value="1"></div>
 </div>
+<label for="wizPanelAlpha">စာသားနောက်ခံ အလွှာ အထူ (နည်းလျှင် နောက်ခံပုံ ပိုပေါ်မည်)</label>
+<input type="range" id="wizPanelAlpha" min="0" max="80" value="10">
+<label>စာသား ဒီဇိုင်း ရွေးပါ</label>
+<div class="textStyleGrid" id="wizTextStyles"></div>
+<label for="wizFontChoice">စာလုံး ပုံစံ (Font)</label>
+<select id="wizFontChoice">
+<option value="pyidaungsu">Pyidaungsu (ဂန္ထဝင် မြန်မာ)</option>
+<option value="noto">Noto Sans Myanmar (ခေတ်မီ ရှင်းလင်း)</option>
+<option value="serif">Playfair / Serif (ကျက်သရေ ရှိသော)</option>
+<option value="poppins">Poppins + Pyidaungsu (ခေတ်မီ လုံးဝန်း)</option>
+</select>
 </div>
 
 <div class="wizStep" data-step="4">
@@ -212,16 +228,19 @@ body.advancedMode .wizard{display:none}
 
 <div class="wizStep" data-step="6">
 <h2>✅ ပြီးပါပြီ — ပို့လိုက်ပါ</h2>
-<p class="note" style="margin:0">အပေါ်မှာ card ပုံကို ကြည့်ပါ။ ပြင်ချင်တာရှိရင် အောက်က အချက်ကို နှိပ်ပြီး ပြန်ပြင်နိုင်ပါတယ်။</p>
+<p class="note" style="margin:0">အောက်မှာ card ပုံကို ကြည့်ပါ။ ပြင်ချင်တာရှိရင် အောက်က အချက်ကို နှိပ်ပြီး ပြန်ပြင်နိုင်ပါတယ်။</p>
 <div class="wizChips" id="wizSummary"></div>
 <div class="wizActions">
 <button type="button" class="btn" id="wizPngBtn">⬇️ PNG Download</button>
 <button type="button" class="btn" id="wizJpgBtn">⬇️ JPG Download</button>
 <button type="button" class="btn wide" id="wizVideoBtn">🎬 Animated Video ထုတ်ရန် (၆ စက္ကန့်)</button>
+<button type="button" class="btn wide secondary" id="wizGifBtn">🖼️ Animated GIF ထုတ်ရန် (၄ စက္ကန့်)</button>
+<div class="wizProgress" id="wizGifProgressWrap" style="display:none"><div class="wizProgressBar" id="wizGifProgressBar" style="width:0%"></div></div>
+<p class="note" id="wizGifNote" style="display:none"></p>
 <button type="button" class="btn secondary" id="wizShareBtn">📤 Share လုပ်ရန်</button>
 <button type="button" class="btn secondary" id="wizLinkBtn">🔗 နာမည်ပါ Link</button>
 </div>
-<p class="note">နာမည်ပါ Link ကို နှိပ်ရင် link နဲ့ Messenger/Viber/Telegram ခလုတ်တွေ preview အောက်မှာ ပေါ်လာပါမည်။</p>
+<p class="note">နာမည်ပါ Link ကို နှိပ်ရင် link နဲ့ Messenger/Viber/Telegram ခလုတ်တွေ အောက်က preview မှာ ပေါ်လာပါမည်။</p>
 <button type="button" class="btn secondary" id="wizResetBtn">↺ အစကနေ ပြန်စရန် (Reset)</button>
 </div>
 
@@ -295,15 +314,26 @@ body.advancedMode .wizard{display:none}
 <div class="themes" id="bgs"></div>
 <p class="note">နောက်ခံပုံများသည် Pexels free licence ပုံများနှင့် Watson ထုတ်လုပ်သော မူရင်းပုံများ ဖြစ်သည် (အသေးစိတ် SOURCES.md)။</p>
 <div class="row">
-<div style="flex:1"><label for="bgDim">နောက်ခံ အမှောင် (စာဖတ်ရလွယ်အောင်)</label>
-<input type="range" id="bgDim" min="0" max="100" value="70"></div>
+<div style="flex:1"><label for="bgDim">နောက်ခံ အမှောင် (နည်းလျှင် ပုံပိုပေါ်မည်)</label>
+<input type="range" id="bgDim" min="0" max="100" value="30"></div>
 <div style="flex:1"><label for="bgBlur">နောက်ခံ မှုန်ဝါးမှု (Blur)</label>
-<input type="range" id="bgBlur" min="0" max="20" value="8"></div>
+<input type="range" id="bgBlur" min="0" max="20" value="1"></div>
 </div>
+<label for="panelAlpha">စာသားနောက်ခံ အလွှာ အထူ (နည်းလျှင် နောက်ခံပုံ ပိုပေါ်မည်၊ များလျှင် စာဖတ်ရလွယ်မည်)</label>
+<input type="range" id="panelAlpha" min="0" max="80" value="10">
 <h2 style="margin-top:20px">၃။ Design အရောင် ရွေးပါ</h2>
 <div class="themes" id="themes"></div>
 
-<h2 style="margin-top:20px">၄။ ပုံနှင့် စာလုံး</h2>
+<h2 style="margin-top:20px">၄။ ပုံနှင့် စာသား ဒီဇိုင်း</h2>
+<label>စာသား ဒီဇိုင်း ရွေးပါ</label>
+<div class="textStyleGrid" id="textStyles"></div>
+<label for="fontChoice">စာလုံး ပုံစံ (Font)</label>
+<select id="fontChoice">
+<option value="pyidaungsu">Pyidaungsu (ဂန္ထဝင် မြန်မာ)</option>
+<option value="noto">Noto Sans Myanmar (ခေတ်မီ ရှင်းလင်း)</option>
+<option value="serif">Playfair / Serif (ကျက်သရေ ရှိသော)</option>
+<option value="poppins">Poppins + Pyidaungsu (ခေတ်မီ လုံးဝန်း)</option>
+</select>
 <label for="photo">ပုံ ထည့်ရန် (မထည့်လည်း ရသည်)</label>
 <input type="file" id="photo" accept="image/*">
 <label for="photoZoom">ပုံ အကြီးအသေး (Frame ပုံစံအတွက်)</label>
@@ -314,7 +344,7 @@ body.advancedMode .wizard{display:none}
 <div style="flex:1"><label for="photoY">ပုံ အပေါ်/အောက် ရွှေ့ရန်</label>
 <input type="range" id="photoY" min="-50" max="50" value="0"></div>
 </div>
-<p class="note">Frame ပုံစံမှာ preview ပုံကို လက်နဲ့ ဆွဲပြီးလည်း ပုံနေရာ ရွှေ့နိုင်ပါသည်။</p>
+<p class="note">Frame ပုံစံမှာ အောက်ဆုံးက ကြိုကြည့်ပုံကို လက်နဲ့ ဆွဲပြီးလည်း ပုံနေရာ ရွှေ့နိုင်ပါသည်။</p>
 <div class="row">
 <div style="flex:1"><label for="fontSize">စာလုံး အရွယ်အစား</label>
 <input type="range" id="fontSize" min="70" max="140" value="100"></div>
@@ -335,6 +365,15 @@ body.advancedMode .wizard{display:none}
 <button class="btn secondary" id="linkBtn">🔗 နာမည်ပါ Link</button>
 </div>
 <button class="btn" id="videoBtn">🎬 Animated Video ထုတ်ရန် (၆ စက္ကန့်)</button>
+<button class="btn secondary" id="gifBtn">🖼️ Animated GIF ထုတ်ရန် (၄ စက္ကန့်)</button>
+<div class="wizProgress" id="gifProgressWrap" style="display:none"><div class="wizProgressBar" id="gifProgressBar" style="width:0%"></div></div>
+<p class="note" id="gifNote">GIF သည် လှုပ်ရှားနေသော ပုံဖိုင် ဖြစ်သည် — Messenger / Viber / Telegram တွင် ပုံကဲ့သို့ ပို့နိုင်ပြီး အလိုအလျောက် လည်ပတ်နေမည်။ အရွယ်အစားသည် ရွေးထားသော ပုံစံ (4:5 / 1:1 / 9:16) အတိုင်း ဖြစ်ပြီး ဖိုင်မကြီးအောင် အကျယ် ၅၄၀px ခန့်ဖြင့် ထုတ်ပေးမည်။</p>
+<div id="gifPreviewBox" style="display:none;margin-top:14px">
+<h2 style="font-size:18px">🖼️ ထုတ်ပြီးသား GIF</h2>
+<img id="gifPreview" alt="Animated GIF ကြိုကြည့်ပုံ" style="width:100%;max-width:400px;border-radius:14px;box-shadow:0 10px 34px rgba(0,0,0,.55);background:#000">
+<button class="btn" id="gifDlBtn">⬇️ GIF Download ဆွဲရန်</button>
+<p class="note">GIF ကို ဒီနေရာမှာ ကြည့်ပြီးမှ Download ခလုတ်နှိပ်ပြီး ဖုန်း/ကွန်ပျူတာထဲ သိမ်းပါ။</p>
+</div>
 <p class="note" id="videoNote">Card ကို လှုပ်ရှားမှု effect ပါသော video အဖြစ် ထုတ်ပေးပါမည်။ ထုတ်ပြီးရင် ဒီနေရာမှာပဲ ကြည့်နိုင်ပြီး Download ခလုတ်နှိပ်မှ ဖုန်းထဲ သိမ်းပါမည်။ MP4 ရရင် TikTok / Facebook Reels / YouTube Shorts တွင် တင်နိုင်ပါသည်။ WebM ဖြစ်ရင် TikTok / Facebook တွင် တိုက်ရိုက် တင်လို့ မရနိုင်ပါ။</p>
 <div id="videoPreviewBox" style="display:none;margin-top:14px">
 <h2 style="font-size:18px">🎬 ထုတ်ပြီးသား Video</h2>
@@ -364,6 +403,27 @@ TIP LAB mm · <a href="https://tiplabmm.github.io">tiplabmm.github.io</a> · CC 
 
 <script>
 "use strict";
+const TEXT_STYLES=[
+ {id:"sharp",name:"💎 ကြည်လင် ပြတ်သား",desc:"အနားသတ်ပြတ်သား"},
+ {id:"classic",name:"✨ ဂန္ထဝင် ရွှေရောင်",desc:"နွေးထွေး ရွှေအရောင်"},
+ {id:"ribbon",name:"🎀 စာသား နောက်ခံပါ",desc:"နောက်ခံပုံ လုံးဝပေါ်"},
+ {id:"neon",name:"🌟 တောက်ပ နီယွန်",desc:"အလင်းရောင် တောက်ပ"},
+ {id:"royal",name:"👑 တော်ဝင် ကျက်သရေ",desc:"အရိပ်နက်နက် လှပ"},
+ {id:"minimal",name:"🪶 ရိုးရှင်း သန့်ရှင်း",desc:"အနားသတ်မပါ ပေါ့ပါး"}
+];
+const FONT_MAP={
+ pyidaungsu:"Pyidaungsu,'Myanmar Text','Noto Sans Myanmar',sans-serif",
+ noto:"'Noto Sans Myanmar',Pyidaungsu,'Myanmar Text',sans-serif",
+ serif:"'Playfair Display',Georgia,Pyidaungsu,'Myanmar Text',serif",
+ poppins:"Poppins,Pyidaungsu,'Noto Sans Myanmar',sans-serif"
+};
+const SUB_FONT_MAP={
+ pyidaungsu:"Georgia,serif",
+ noto:"'Noto Sans Myanmar',Poppins,sans-serif",
+ serif:"'Playfair Display',Georgia,serif",
+ poppins:"Poppins,sans-serif"
+};
+
 const TEMPLATES={
  newyear:{theme:0,bg:0,frame:1,title:"နှစ်သစ်ကူး မင်္ဂလာပါ",sub:"Happy New Year 2027",presets:[
   "နှစ်သစ်မှာ ကျန်းမာပျော်ရွှင်ပြီး အောင်မြင်မှုများ ရရှိပါစေ။ မိသားစုနှင့်အတူ နွေးထွေးပျော်ရွှင်သော နှစ်သစ် ဖြစ်ပါစေ။",
@@ -427,7 +487,18 @@ const TEMPLATES={
   "လိုအင်ဆန္ဒများ ပြည့်စုံပြီး ပျော်ရွှင်ချမ်းမြေ့ပါစေ။",
   "အလုပ်အကိုင်များ အောင်မြင်တိုးတက်ပြီး ကျန်းမာချမ်းသာပါစေ။",
   "စိတ်အေးချမ်းပြီး ကံကောင်းခြင်းများ အမြဲ ရောက်ရှိပါစေ။",
-  "မေတ္တာနှင့်အတူ ဆုမွန်ကောင်း တောင်းပေးပါသည်။ ကျန်းမာပျော်ရွှင်ပါစေ။"]},
+  "မေတ္တာနှင့်အတူ ဆုမွန်ကောင်း တောင်းပေးပါသည်။ ကျန်းမာပျော်ရွှင်ပါစေ။",
+  "ကျန်းမာရေးကောင်းမွန်ပြီး ကိုယ်စိတ်နှစ်ဖြာ အမြဲချမ်းသာပါစေ။ နေ့ရက်တိုင်း အားအင်ပြည့်ဝပါစေ။",
+  "ကြိုးစားအားထုတ်မှုတိုင်း အောင်မြင်မှုအသီးအပွင့်များ ရရှိပြီး ရည်မှန်းချက်များ ပြည့်ဝပါစေ။",
+  "စီးပွားရေးလုပ်ငန်းများ တိုးတက်အောင်မြင်ပြီး ဝင်ငွေများ တိုးပွားကာ အခက်အခဲများ ကင်းဝေးပါစေ။",
+  "မိသားစုဝင်အားလုံး ချစ်ခြင်းမေတ္တာ၊ နားလည်မှုတို့ဖြင့် စည်းလုံးညီညွတ်ပြီး ကျန်းမာပျော်ရွှင်ကြပါစေ။",
+  "အပြုံးများ မပျောက်ကွယ်ဘဲ စိတ်ချမ်းသာမှုနှင့် ပျော်ရွှင်မှုများ နေ့စဉ် ရရှိပါစေ။",
+  "အလုပ်အကိုင် အခွင့်အလမ်းကောင်းများ ရရှိပြီး ကြိုးစားသမျှ အရာထင်အောင်မြင်ပါစေ။",
+  "စိတ်ဖိစီးမှုများ လျော့ပါးပြီး အေးချမ်းသောစိတ်၊ ကြည်လင်သောအတွေးများနှင့် နေ့ရက်တိုင်းကို ဖြတ်သန်းနိုင်ပါစေ။",
+  "ချစ်ခင်ရသူများနှင့် အတူတကွရှိခွင့်ရပြီး နွေးထွေးပျော်ရွှင်သော အချိန်ကောင်းများ ပိုင်ဆိုင်ပါစေ။",
+  "ရည်မှန်းထားသမျှကို ယုံကြည်မှုအပြည့်ဖြင့် အကောင်အထည်ဖော်နိုင်ပြီး အောင်မြင်မှုသစ်များ ဆက်တိုက်ရရှိပါစေ။",
+  "ကောင်းခြင်းမင်္ဂလာအပေါင်းနှင့် ပြည့်စုံပြီး ဘေးအန္တရာယ်ကင်းကွာကာ ငြိမ်းချမ်းသာယာသော နေ့ရက်များ ပိုင်ဆိုင်ပါစေ။"
+]},
  waso:{theme:18,bg:14,frame:9,title:"ဝါဆိုလပြည့် မင်္ဂလာပါ",sub:"Happy Waso Full Moon Day",presets:[
   "ဝါဆိုလပြည့်နေ့မှာ ကုသိုလ်ကောင်းမှုများ ပြုလုပ်ရင်း စိတ်အေးချမ်းပြီး ကျန်းမာချမ်းသာပါစေ။",
   "ဓမ္မစကြာနေ့ အခါသမယမှာ တရားဓမ္မများ နာယူရင်း အေးချမ်းပျော်ရွှင်ပါစေ။",
@@ -499,7 +570,6 @@ const TEMPLATES={
   "မင်္ဂလာညချမ်းပါ။ ကြယ်များကဲ့သို့ တောက်ပသော အိပ်မက်များ မက်ပါစေ။"]}
 };
 Object.values(TEMPLATES).forEach(t=>t.msg=t.presets[0]);
-// English translation of every preset, parallel to TEMPLATES[key].presets (same order).
 const PRESETS_EN={
  newyear:[
   "Wishing you health, happiness and success in the New Year. May it be a warm and joyful year with your family.",
@@ -569,7 +639,17 @@ const PRESETS_EN={
   "May your wishes come true, and may you be happy and at peace.",
   "Wishing you success and growth in your work, and health and prosperity.",
   "May you feel calm and peaceful, with good luck always coming your way.",
-  "Sending you my best wishes with love. Wishing you health and happiness."
+  "Sending you my best wishes with love. Wishing you health and happiness.",
+  "May you enjoy good health in body and mind, with energy and strength every day.",
+  "May your hard work bring meaningful achievements and may all your goals be fulfilled.",
+  "May your business grow and prosper, your income increase, and difficulties stay away.",
+  "May every member of your family be united in love and understanding, and enjoy good health and happiness.",
+  "May your smile never fade, and may every day bring you peace of mind and happiness.",
+  "May you find wonderful opportunities, and may your dedication lead to lasting success.",
+  "May stress grow lighter and may you move through each day with a calm mind and clear thoughts.",
+  "May you share warm, joyful moments with the people you love and cherish.",
+  "May you pursue your goals with confidence and continue to achieve new successes.",
+  "May your days be filled with blessings, safety, peace and lasting harmony."
  ],
  waso:[
   "May you make merit on the Waso full moon day, with a peaceful mind, good health and prosperity.",
@@ -652,9 +732,8 @@ const PRESETS_EN={
   "Good night! May you dream sweet dreams and rest with a peaceful mind.",
   "Rest well tonight and wake up full of energy for tomorrow.",
   "Good night! May your dreams sparkle like the stars."
- ],
+ ]
 };
-// Wish language: "my" Myanmar, "en" English, "both" Myanmar + English line below.
 let wishLang="my";
 try{const _lg=localStorage.getItem("tiplab-greeting-lang");
  if(_lg==="my"||_lg==="en"||_lg==="both")wishLang=_lg;}catch(e){}
@@ -671,8 +750,6 @@ function syncLangButtons(){
 }
 function setWishLang(lang){
  if(lang!=="my"&&lang!=="en"&&lang!=="both")return;
- // if the current message is exactly a preset (any language), convert it too;
- // custom text the user typed is left untouched
  const key=$("occasion").value,cur=$("message").value;
  let idx=-1;
  TEMPLATES[key].presets.forEach((mm,i)=>{
@@ -747,6 +824,39 @@ const PHOTOS=[
  {name:"ကထိန်ပွဲ",file:"bg/kathina-festival.jpg"},
  {name:"မွေးနေ့ကိတ်",file:"bg/birthday-cake.jpg"}
 ];
+const EXTRA_THEMES=[
+ {"name":"အနက်ရွှေ ဂန္ထဝင်","icon":"💎","c1":"#08090d","c2":"#24201b","c3":"#6b552d","accent":"#d4af37","accent2":"#fff0bd","deco":"stars","group":"Luxury & Elegant","bg":4},
+ {"name":"Champagne Pearl","icon":"🥂","c1":"#3c3028","c2":"#8d765b","c3":"#e4d4b5","accent":"#f3dca2","accent2":"#fff8e9","deco":"bokeh","group":"Luxury & Elegant","bg":5},
+ {"name":"Royal Navy","icon":"👑","c1":"#07172d","c2":"#12345a","c3":"#315b82","accent":"#d7b45a","accent2":"#fff0c2","deco":"mandala","group":"Luxury & Elegant","bg":4},
+ {"name":"Emerald Luxe","icon":"✦","c1":"#03251f","c2":"#075344","c3":"#1c8065","accent":"#d6b45b","accent2":"#e7fff3","deco":"stars","group":"Luxury & Elegant","bg":5},
+ {"name":"Rose Gold Prestige","icon":"🌹","c1":"#351321","c2":"#78354b","c3":"#bd7884","accent":"#e8b88c","accent2":"#ffe9d9","deco":"petals","group":"Luxury & Elegant","bg":8},
+ {"name":"ချယ်ရီပန်းနု","icon":"🌸","c1":"#4b1839","c2":"#a84c79","c3":"#e7a4bd","accent":"#ffe0ed","accent2":"#fff6fa","deco":"petals","group":"Floral & Nature","bg":9},
+ {"name":"Lotus Serenity","icon":"🪷","c1":"#123b3c","c2":"#397c78","c3":"#9ac8b4","accent":"#f0d9a1","accent2":"#f5fff6","deco":"petals","group":"Floral & Nature","bg":18},
+ {"name":"Padauk Blossom","icon":"🌼","c1":"#49320a","c2":"#9b711a","c3":"#d6aa38","accent":"#ffe28a","accent2":"#fff6d4","deco":"petals","group":"Floral & Nature","bg":17},
+ {"name":"Misty Mountain","icon":"⛰️","c1":"#142d3b","c2":"#426b78","c3":"#a7c2c2","accent":"#e6e6d4","accent2":"#f6ffff","deco":"waves","group":"Floral & Nature","bg":19},
+ {"name":"Sakura Dream","icon":"🌺","c1":"#40233d","c2":"#93617e","c3":"#d9a5b6","accent":"#f6d9e5","accent2":"#fff5f8","deco":"bokeh","group":"Floral & Nature","bg":8},
+ {"name":"Candy Pop","icon":"🍭","c1":"#4a1c69","c2":"#b13c91","c3":"#ff8bb5","accent":"#ffe16b","accent2":"#fff4fa","deco":"bokeh","group":"Cute & Cartoon","bg":10},
+ {"name":"Birthday Confetti","icon":"🎉","c1":"#32115d","c2":"#8143b8","c3":"#e65d9c","accent":"#ffe47a","accent2":"#fff2d7","deco":"fireworks","group":"Cute & Cartoon","bg":31},
+ {"name":"Blue Balloon","icon":"🎈","c1":"#123b72","c2":"#3986c9","c3":"#8bd6f0","accent":"#ffe28a","accent2":"#f2fbff","deco":"waves","group":"Cute & Cartoon","bg":10},
+ {"name":"Peachy Smile","icon":"😊","c1":"#6c2d26","c2":"#c66a50","c3":"#f2b48a","accent":"#ffe4a9","accent2":"#fff4e8","deco":"bokeh","group":"Cute & Cartoon","bg":10},
+ {"name":"Lavender Dream","icon":"🦄","c1":"#30235f","c2":"#7958a8","c3":"#c6a5e8","accent":"#f7d5ff","accent2":"#fff8ff","deco":"stars","group":"Cute & Cartoon","bg":9},
+ {"name":"ရွှေမြန်မာ့အနုပညာ","icon":"🛕","c1":"#2d1b06","c2":"#755018","c3":"#bd8a2d","accent":"#f4d16d","accent2":"#fff1b8","deco":"mandala","group":"Myanmar Traditional","bg":15},
+ {"name":"ပုဂံရွှေနေဝင်","icon":"🌅","c1":"#3b1d08","c2":"#8d4514","c3":"#d58a30","accent":"#ffe19a","accent2":"#fff2d7","deco":"mandala","group":"Myanmar Traditional","bg":14},
+ {"name":"သင်္ကန်းရောင် ရွှေ","icon":"🙏","c1":"#3c210b","c2":"#87521c","c3":"#c28b39","accent":"#f5d58a","accent2":"#fff2d3","deco":"mandala","group":"Myanmar Traditional","bg":22},
+ {"name":"တော်ဝင်နန်းတော်","icon":"🏯","c1":"#28130a","c2":"#70401d","c3":"#b88745","accent":"#f0d18b","accent2":"#fff4d9","deco":"lanterns","group":"Myanmar Traditional","bg":24},
+ {"name":"မီးပုံးပျံည","icon":"🏮","c1":"#260d2a","c2":"#711d48","c3":"#b64b56","accent":"#f4cf79","accent2":"#fff0bd","deco":"lanterns","group":"Myanmar Traditional","bg":29},
+ {"name":"Arctic Minimal","icon":"❄️","c1":"#142536","c2":"#36546c","c3":"#91b2c6","accent":"#e4f1f7","accent2":"#ffffff","deco":"waves","group":"Minimal & Modern","bg":19},
+ {"name":"Sage Calm","icon":"🌿","c1":"#1d352d","c2":"#567b68","c3":"#a9c4a9","accent":"#e5d7a5","accent2":"#f8fff2","deco":"petals","group":"Minimal & Modern","bg":26},
+ {"name":"Monochrome","icon":"◼️","c1":"#101114","c2":"#34383f","c3":"#747b84","accent":"#e6e6e6","accent2":"#ffffff","deco":"stars","group":"Minimal & Modern","bg":-1},
+ {"name":"Soft Sand","icon":"☀️","c1":"#514536","c2":"#9b876b","c3":"#d9c8a8","accent":"#f4e3bf","accent2":"#fffaf0","deco":"bokeh","group":"Minimal & Modern","bg":20},
+ {"name":"Ocean Breeze","icon":"🌊","c1":"#082d43","c2":"#12637a","c3":"#5db7c0","accent":"#d6f1e9","accent2":"#f3ffff","deco":"waves","group":"Minimal & Modern","bg":25},
+ {"name":"Velvet Romance","icon":"❤️","c1":"#3b1024","c2":"#8d2145","c3":"#cf5975","accent":"#f5c5a5","accent2":"#fff0e8","deco":"petals","group":"Love & Anniversary","bg":8},
+ {"name":"Blush Promise","icon":"💗","c1":"#642c43","c2":"#bd718a","c3":"#edb2bd","accent":"#ffe1e5","accent2":"#fff8f8","deco":"petals","group":"Love & Anniversary","bg":9},
+ {"name":"Midnight Love","icon":"🌙","c1":"#11152f","c2":"#382b62","c3":"#754c83","accent":"#f2c9a4","accent2":"#fff0dc","deco":"stars","group":"Love & Anniversary","bg":13},
+ {"name":"Forever Rose","icon":"🌹","c1":"#3b1018","c2":"#8f2636","c3":"#d66a70","accent":"#f5d28d","accent2":"#fff1dc","deco":"petals","group":"Love & Anniversary","bg":17},
+ {"name":"Golden Anniversary","icon":"💍","c1":"#30220d","c2":"#73541c","c3":"#c49b48","accent":"#f4dc9c","accent2":"#fff8e7","deco":"mandala","group":"Love & Anniversary","bg":5}
+];
+THEMES.push(...EXTRA_THEMES);
 const bgImages=PHOTOS.map(ph=>{const im=new Image();im.onload=()=>draw();im.src=ph.file;return im;});
 const $=id=>document.getElementById(id);
 const FRAMES=[
@@ -762,17 +872,15 @@ const FRAMES=[
  {name:"ရွှေမြန်မာ",icon:"🛕",c1:"#2b1d05",c2:"#6b4e0e",c3:"#a67c1a",accent:"#f5d76e",accent2:"#fff3c4",ribbon:"#b8912a",deco:"mandala",kind:"myanmarGold"}
 ];
 const SIZES={"45":[1080,1350],"11":[1080,1080],"916":[1080,1920]};
-const state={theme:0,photo:null,bg:0,mode:"card",frame:0,size:"45",viewOnly:false,ready:false,suppressSave:false};
+const state={theme:0,photo:null,bg:0,mode:"card",frame:0,size:"45",textStyle:"sharp",fontChoice:"pyidaungsu",viewOnly:false,ready:false,suppressSave:false};
 const canvas=$("card"),ctx=canvas.getContext("2d");
 let W=1080,H=1350;
 
 function toast(t){const el=$("toast");el.textContent=t;el.style.display="block";setTimeout(()=>el.style.display="none",2600);}
-// UI accent colour follows the selected theme / frame (Watson)
 function applyAccent(){const t=state.mode==="frame"?FRAMES[state.frame]:THEMES[state.theme];
  document.documentElement.style.setProperty("--accent",t.accent);
  document.documentElement.style.setProperty("--accent2",t.accent2);}
 
-// deterministic pseudo-random for decorations
 function rng(seed){let s=seed;return()=>{s=(s*1103515245+12345)%2147483648;return s/2147483648;};}
 function hexA(hex,a){const n=parseInt(hex.slice(1),16);return "rgba("+((n>>16)&255)+","+((n>>8)&255)+","+(n&255)+","+a+")";}
 function glowOrb(x,y,rad,color,a){const g=ctx.createRadialGradient(x,y,0,x,y,rad);g.addColorStop(0,hexA(color,a));g.addColorStop(1,hexA(color,0));ctx.fillStyle=g;ctx.fillRect(x-rad,y-rad,rad*2,rad*2);}
@@ -786,7 +894,6 @@ function patternOverlay(theme){
 function drawDeco(theme){
  const r=rng(theme.deco.length*977+state.theme*131+7);
  ctx.save();
- // ambient glows + bokeh base for every theme
  glowOrb(160,180,430,theme.accent2,.20);glowOrb(W-140,320,470,theme.accent,.16);
  glowOrb(W/2,H-120,560,theme.c3,.30);glowOrb(120,H-260,360,theme.accent2,.12);
  for(let i=0;i<34;i++){const x=r()*W,y=r()*H,rad=14+r()*74;
@@ -848,7 +955,6 @@ function drawDeco(theme){
    ctx.strokeStyle=hexA(theme.accent2,.20+r()*.3);ctx.lineWidth=2;
    ctx.beginPath();ctx.arc(x,y,rad,0,7);ctx.stroke();glowOrb(x,y,rad,theme.accent,.10);}
   for(let i=0;i<190;i++)sparkle(r()*W,r()*H,3+r()*10,i%3?"#ffffff":theme.accent2,.3+r()*.7);
-  // shooting stars
   ctx.lineCap="round";
   for(let i=0;i<5;i++){const x=140+r()*(W-380),y=110+r()*430;
    const lg=ctx.createLinearGradient(x,y,x+190,y+86);lg.addColorStop(0,"rgba(255,255,255,.95)");lg.addColorStop(1,"rgba(255,255,255,0)");
@@ -862,7 +968,6 @@ function drawDeco(theme){
     ctx.beginPath();ctx.moveTo(0,-size*.62);ctx.lineTo(-size*.26,-size*.86);ctx.moveTo(0,-size*.62);ctx.lineTo(size*.26,-size*.86);ctx.stroke();ctx.restore();}
    ctx.restore();};
   for(let i=0;i<16;i++)flake(80+r()*(W-160),90+r()*(H-180),20+r()*30,.35+r()*.55);
-  // snowy hills
   for(const[base,col,a]of[[H-190,"#ffffff",.16],[H-120,"#ffffff",.24]]){ctx.globalAlpha=a;ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(0,H);
    for(let x=0;x<=W;x+=20)ctx.lineTo(x,base+Math.sin(x/170)*44+Math.sin(x/63)*13);ctx.lineTo(W,H);ctx.fill();}
  }else if(theme.deco==="waves"){
@@ -877,7 +982,6 @@ function drawDeco(theme){
    ctx.beginPath();ctx.arc(x,y,rad,0,7);ctx.stroke();
    ctx.beginPath();ctx.fillStyle="#ffffff";ctx.arc(x-rad*.35,y-rad*.35,Math.max(1.6,rad*.18),0,7);ctx.fill();}
  }
- // vignette
  const v=ctx.createRadialGradient(W/2,H/2,H*.32,W/2,H/2,H*.78);
  v.addColorStop(0,"rgba(0,0,0,0)");v.addColorStop(1,"rgba(0,0,0,.42)");
  ctx.globalAlpha=1;ctx.fillStyle=v;ctx.fillRect(0,0,W,H);
@@ -888,9 +992,7 @@ function cornerFlourish(x,y,sx,sy,theme){
  ctx.strokeStyle=theme.accent;ctx.lineWidth=5;ctx.lineCap="round";
  ctx.beginPath();ctx.moveTo(0,118);ctx.quadraticCurveTo(0,0,118,0);ctx.stroke();
  ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,84);ctx.quadraticCurveTo(0,0,84,0);ctx.stroke();
- // spiral scroll
  ctx.beginPath();for(let a=0;a<Math.PI*4.4;a+=.18){const rad=34-a*2.1,px=58+Math.cos(a)*rad,py=58+Math.sin(a)*rad;a===0?ctx.moveTo(px,py):ctx.lineTo(px,py);}ctx.stroke();
- // leaves
  ctx.fillStyle=theme.accent;
  for(const[ lx,ly,rot]of[[128,10,.5],[10,128,1.1],[96,34,.9],[34,96,1.4]]){
   ctx.save();ctx.translate(lx,ly);ctx.rotate(rot);ctx.beginPath();ctx.ellipse(0,0,9,22,0,0,7);ctx.fill();ctx.restore();}
@@ -901,13 +1003,12 @@ function cornerFlourish(x,y,sx,sy,theme){
 function ornateFrame(theme){
  const fg=ctx.createLinearGradient(0,0,W,H);
  fg.addColorStop(0,theme.accent);fg.addColorStop(.5,theme.accent2);fg.addColorStop(1,theme.accent);
- const FB=H-96; // frame bottom — footer sits below/outside the frame
+ const FB=H-96;
  ctx.strokeStyle=fg;ctx.lineWidth=7;ctx.strokeRect(38,38,W-76,FB-38);
  ctx.lineWidth=2;ctx.strokeRect(58,58,W-116,FB-116);
  ctx.lineWidth=1.2;ctx.globalAlpha=.65;ctx.strokeRect(70,70,W-140,FB-140);ctx.globalAlpha=1;
  cornerFlourish(38,38,1,1,theme);cornerFlourish(W-38,38,-1,1,theme);
  cornerFlourish(38,FB,1,-1,theme);cornerFlourish(W-38,FB,-1,-1,theme);
- // edge diamonds
  ctx.fillStyle=theme.accent;
  for(const[x,y]of[[W/2,38],[W/2,FB],[38,(38+FB)/2],[W-38,(38+FB)/2]]){
   ctx.save();ctx.translate(x,y);ctx.rotate(Math.PI/4);ctx.fillRect(-12,-12,24,24);
@@ -922,6 +1023,79 @@ function ornamentDivider(cx,y,theme){
  sparkle(cx-238,y,12,theme.accent2,.95);sparkle(cx+238,y,12,theme.accent2,.95);
 }
 
+function getMainFont(){return FONT_MAP[state.fontChoice]||FONT_MAP.pyidaungsu;}
+function getSubFont(){return SUB_FONT_MAP[state.fontChoice]||SUB_FONT_MAP.pyidaungsu;}
+
+// Styled text renderer supporting all 6 selectable text designs
+function styledText(text,x,y,outlineWidth,opts){
+ const o=opts||{};
+ const ts=state.textStyle||"sharp";
+ const theme=o.theme||(state.mode==="frame"?FRAMES[state.frame]:THEMES[state.theme]);
+ const isTitle=!!o.isTitle;
+ ctx.save();
+ ctx.lineJoin="round";
+ ctx.miterLimit=2;
+ if(ts==="ribbon"){
+  // Soft rounded translucent pill behind each line for ultra-clear text on bright photos
+  const m=ctx.measureText(text);
+  const tw=m.width;
+  const fsz=parseFloat((ctx.font.match(/(\d+(?:\.\d+)?)px/)||[])[1])||40;
+  const padX=isTitle?32:24,padY=isTitle?16:10;
+  const rx=x-tw/2-padX,ry=y-fsz*0.86-padY*0.35;
+  const rw=tw+padX*2,rh=fsz*1.18+padY;
+  ctx.save();
+  ctx.shadowColor="rgba(0,0,0,0.45)";
+  ctx.shadowBlur=10;
+  ctx.shadowOffsetY=3;
+  ctx.fillStyle=isTitle?"rgba(8,14,28,0.68)":"rgba(8,14,28,0.58)";
+  ctx.strokeStyle=isTitle?hexA(theme.accent,0.75):"rgba(255,255,255,0.16)";
+  ctx.lineWidth=isTitle?2.5:1.2;
+  ctx.beginPath();ctx.roundRect(rx,ry,rw,rh,Math.min(rh/2,24));ctx.fill();ctx.stroke();
+  ctx.restore();
+  ctx.shadowColor="rgba(0,0,0,0.65)";ctx.shadowBlur=4;ctx.shadowOffsetY=2;
+  ctx.strokeStyle="rgba(0,0,0,0.55)";ctx.lineWidth=Math.max(2,outlineWidth*0.45);
+  ctx.strokeText(text,x,y);
+  ctx.fillText(text,x,y);
+ }else if(ts==="sharp"){
+  // Crisp, clean high-contrast outline + tight drop shadow (no muddy glow)
+  ctx.shadowColor="rgba(0,0,0,0.88)";ctx.shadowBlur=6;ctx.shadowOffsetY=3;
+  ctx.strokeStyle="rgba(0,0,0,0.82)";ctx.lineWidth=Math.max(4,outlineWidth*0.85);
+  ctx.strokeText(text,x,y);
+  ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+  ctx.fillText(text,x,y);
+ }else if(ts==="neon"){
+  // Luminous accent glow
+  ctx.shadowColor=theme.accent;ctx.shadowBlur=isTitle?22:14;ctx.shadowOffsetY=0;
+  ctx.strokeStyle="rgba(0,0,0,0.65)";ctx.lineWidth=Math.max(3,outlineWidth*0.6);
+  ctx.strokeText(text,x,y);
+  ctx.fillText(text,x,y);
+  ctx.shadowColor=theme.accent2;ctx.shadowBlur=isTitle?10:6;
+  ctx.fillText(text,x,y);
+ }else if(ts==="royal"){
+  // Deep classic drop shadow + double subtle edge
+  ctx.shadowColor="rgba(0,0,0,0.92)";ctx.shadowBlur=12;ctx.shadowOffsetY=5;
+  ctx.strokeStyle="rgba(20,12,0,0.85)";ctx.lineWidth=Math.max(5,outlineWidth);
+  ctx.strokeText(text,x,y);
+  ctx.shadowBlur=2;ctx.shadowOffsetY=1;
+  ctx.fillText(text,x,y);
+ }else if(ts==="minimal"){
+  // Clean airy modern shadow without heavy outline
+  ctx.shadowColor="rgba(0,0,0,0.72)";ctx.shadowBlur=8;ctx.shadowOffsetY=2;
+  ctx.fillText(text,x,y);
+  ctx.shadowBlur=2;ctx.shadowOffsetY=1;
+  ctx.fillText(text,x,y);
+ }else{
+  // classic gold glow (refined so text stays sharp)
+  ctx.shadowColor=isTitle?hexA(theme.accent,0.75):"rgba(0,0,0,0.85)";
+  ctx.shadowBlur=isTitle?16:8;ctx.shadowOffsetY=isTitle?3:3;
+  ctx.strokeStyle="rgba(0,0,0,0.72)";ctx.lineWidth=Math.max(4,outlineWidth*0.8);
+  ctx.strokeText(text,x,y);
+  ctx.fillText(text,x,y);
+ }
+ ctx.restore();
+}
+function outlinedText(text,x,y,outlineWidth,opts){styledText(text,x,y,outlineWidth,opts);}
+
 function wrapText(text,maxWidth){
  const lines=[];let line="";
  const pushWord=w=>{
@@ -930,7 +1104,6 @@ function wrapText(text,maxWidth){
    if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=w;}else line=test;
    return;
   }
-  // very long unspaced word: break by grapheme so it never overflows
   if(line){lines.push(line);line="";}
   const parts=(typeof Intl!=="undefined"&&Intl.Segmenter)
    ?Array.from(new Intl.Segmenter("my",{granularity:"grapheme"}).segment(w),x=>x.segment)
@@ -951,8 +1124,6 @@ function drawBgPhoto(img,blurPx){
  const sc=Math.max(W/img.naturalWidth,H/img.naturalHeight);
  const dw=img.naturalWidth*sc,dh=img.naturalHeight*sc,dx=(W-dw)/2,dy=(H-dh)/2;
  if(!blurPx){ctx.drawImage(img,dx,dy,dw,dh);return;}
- // Downscale-then-upscale blur: works in every browser (ctx.filter does not),
- // and preview canvas is the PNG canvas, so download matches exactly.
  const sw=Math.max(48,Math.round(W/(1+blurPx*0.9)));
  const sh=Math.round(sw*H/W);
  const off=document.createElement("canvas");off.width=sw;off.height=sh;
@@ -960,20 +1131,13 @@ function drawBgPhoto(img,blurPx){
  const osc=Math.max(sw/img.naturalWidth,sh/img.naturalHeight);
  octx.imageSmoothingEnabled=true;octx.imageSmoothingQuality="high";
  octx.drawImage(img,(sw-img.naturalWidth*osc)/2,(sh-img.naturalHeight*osc)/2,img.naturalWidth*osc,img.naturalHeight*osc);
- // second pass softens further
  const off2=document.createElement("canvas");off2.width=sw;off2.height=sh;
  const o2=off2.getContext("2d");o2.imageSmoothingEnabled=true;o2.imageSmoothingQuality="high";
  o2.drawImage(off,0,0);
  ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
- const over=blurPx*2; // overscan so blurred edges never show a light rim
+ const over=blurPx*2;
  ctx.drawImage(off2,-over,-over,W+over*2,H+over*2);
  ctx.restore();
-}
-function outlinedText(text,x,y,outlineWidth){
- ctx.save();ctx.lineJoin="round";ctx.miterLimit=2;
- ctx.strokeStyle="rgba(0,0,0,.55)";ctx.lineWidth=outlineWidth;
- ctx.strokeText(text,x,y);ctx.restore();
- ctx.fillText(text,x,y);
 }
 
 function goldGrad(x0,y0,x1,y1,f){const g=ctx.createLinearGradient(x0,y0,x1,y1);
@@ -988,9 +1152,7 @@ function drawBow(cx,cy,sc,color,accent){
   ctx.moveTo(0,0);ctx.bezierCurveTo(dir*70,-88,dir*185,-92,dir*196,-30);
   ctx.bezierCurveTo(dir*205,32,dir*80,58,0,14);ctx.closePath();ctx.fill();
   ctx.strokeStyle=accent;ctx.lineWidth=4;ctx.stroke();
-  // ribbon tails
   ctx.beginPath();ctx.moveTo(dir*18,18);ctx.lineTo(dir*92,34);ctx.lineTo(dir*70,118);ctx.lineTo(dir*34,84);ctx.lineTo(dir*8,122);ctx.closePath();ctx.fill();ctx.stroke();
-  // fold lines
   ctx.strokeStyle="rgba(0,0,0,.28)";ctx.lineWidth=3;
   ctx.beginPath();ctx.moveTo(dir*16,-6);ctx.quadraticCurveTo(dir*105,-44,dir*182,-34);ctx.stroke();
   ctx.beginPath();ctx.moveTo(dir*16,8);ctx.quadraticCurveTo(dir*105,24,dir*184,-8);ctx.stroke();
@@ -1085,7 +1247,6 @@ function drawRings(x,y,s){
  for(const[ox,col]of[[-42,"#e8c766"],[42,"#f5d76e"]]){
   ctx.strokeStyle=col;ctx.lineWidth=13*s;ctx.beginPath();ctx.arc(ox*s,18*s,52*s,0,7);ctx.stroke();
   ctx.strokeStyle="rgba(255,255,255,.75)";ctx.lineWidth=3*s;ctx.beginPath();ctx.arc(ox*s,18*s,58*s,Math.PI*1.15,Math.PI*1.65);ctx.stroke();}
- // diamond
  ctx.save();ctx.translate(42*s,-52*s);ctx.scale(s,s);
  const g=ctx.createLinearGradient(0,-30,0,30);g.addColorStop(0,"#ffffff");g.addColorStop(1,"#93c5fd");
  ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(-30,-16);ctx.lineTo(-12,-34);ctx.lineTo(14,-34);ctx.lineTo(30,-16);ctx.lineTo(0,34);ctx.closePath();ctx.fill();
@@ -1136,10 +1297,8 @@ function drawPagoda(x,y,s){
  const g=ctx.createLinearGradient(0,-190,0,90);
  g.addColorStop(0,"#ffe9a8");g.addColorStop(.55,"#d4af37");g.addColorStop(1,"#8a6414");
  ctx.fillStyle=g;
- // tiered terraces
  for(const[w,ty]of[[150,62],[122,34],[94,6],[66,-22]]){
   ctx.beginPath();ctx.moveTo(-w,ty+28);ctx.lineTo(-w+16,ty);ctx.lineTo(w-16,ty);ctx.lineTo(w,ty+28);ctx.closePath();ctx.fill();}
- // bell dome + spire + hti umbrella
  ctx.beginPath();ctx.moveTo(-46,-22);ctx.quadraticCurveTo(-44,-92,0,-104);
  ctx.quadraticCurveTo(44,-92,46,-22);ctx.closePath();ctx.fill();
  ctx.beginPath();ctx.moveTo(-13,-100);ctx.lineTo(0,-158);ctx.lineTo(13,-100);ctx.closePath();ctx.fill();
@@ -1149,7 +1308,6 @@ function drawPagoda(x,y,s){
  for(const[w,yy]of[[30,-168],[21,-179],[12,-189]]){
   ctx.beginPath();ctx.moveTo(-w,yy);ctx.quadraticCurveTo(0,yy-13,w,yy);ctx.stroke();}
  sparkle(0,-198,17,"#ffffff",1);
- // terrace lights
  ctx.fillStyle="#fff7d6";
  for(const[lx,ly]of[[-128,66],[-64,66],[0,66],[64,66],[128,66],[-92,38],[92,38],[-58,10],[58,10]]){
   ctx.beginPath();ctx.arc(lx,ly,5,0,7);ctx.fill();}
@@ -1189,7 +1347,6 @@ function frameBottomDeco(f){
   drawLeafCluster(66,y+44,1.2,1);drawLeafCluster(W-66,y+44,1.2,-1);
   for(const[x,yy,r]of[[150,y,40],[235,y+42,30],[W-150,y,40],[W-235,y+42,30],[330,y+58,26],[W-330,y+58,26]])
    drawFlower(x,yy,r,"#facc15","#b45309");
-  // water pot centre
   ctx.save();ctx.translate(W/2,y+8);
   const g=ctx.createRadialGradient(-26,-30,10,0,10,105);g.addColorStop(0,"#fde68a");g.addColorStop(.55,"#d4af37");g.addColorStop(1,"#8a6414");
   ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(0,22,86,72,0,0,7);ctx.fill();
@@ -1211,12 +1368,10 @@ function frameBottomDeco(f){
   drawRings(W/2,y+2,1.05);
  }else if(f.kind==="thingyanFest"){
   drawLeafCluster(66,y+44,1.2,1);drawLeafCluster(W-66,y+44,1.2,-1);
-  // padauk garland arc
   for(let i=0;i<9;i++){const a=Math.PI*(.12+.76*i/8);
    drawFlower(W/2+Math.cos(a)*330,y+66-Math.sin(a)*118,26,"#facc15","#b45309");}
   for(const[x,yy,r]of[[150,y+16,38],[238,y+52,28],[W-150,y+16,38],[W-238,y+52,28]])
    drawFlower(x,yy,r,"#fde047","#92400e");
-  // silver water bowl centre with splashing drops
   ctx.save();ctx.translate(W/2,y+26);
   const g=ctx.createLinearGradient(0,-30,0,74);g.addColorStop(0,"#f8fafc");g.addColorStop(.55,"#94a3b8");g.addColorStop(1,"#475569");
   ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(-104,-26);
@@ -1233,12 +1388,10 @@ function frameBottomDeco(f){
   drawSkyLantern(140,y-26,1.05,"#f59e0b");drawSkyLantern(248,y+22,.78,"#ef4444");
   drawSkyLantern(W-140,y-26,1.05,"#ef4444");drawSkyLantern(W-248,y+22,.78,"#f59e0b");
   drawSkyLantern(348,y-44,.55,"#fde68a");drawSkyLantern(W-348,y-44,.55,"#fde68a");
-  // crescent moon centre
   glowOrb(W/2,y-52,110,"#fde68a",.35);
   ctx.save();ctx.fillStyle="#fef3c7";ctx.beginPath();
   ctx.arc(W/2,y-52,52,0,7);ctx.arc(W/2+30,y-66,44,0,7);ctx.fill("evenodd");ctx.restore();
   sparkle(W/2+66,y-96,14,"#ffffff",.95);sparkle(W/2-78,y-104,11,"#ffe9a8",.9);
-  // row of oil lamps
   for(const dx of[-150,-75,0,75,150])drawOilLamp(W/2+dx,y+62,dx===0?1.05:.85);
  }else if(f.kind==="birthdayParty"){
   drawBunting(96,W/2-40,y-104,54);drawBunting(W/2+40,W-96,y-104,54);
@@ -1246,7 +1399,6 @@ function frameBottomDeco(f){
   drawBalloon(W-132,y+6,54,"#0ea5c6");drawBalloon(W-228,y+38,42,"#22c55e");
   drawGift(W/2-150,y+40,52,"#6d28d9","#fde68a");drawGift(W/2+150,y+40,52,"#db2777","#ffffff");
   drawCake(W/2,y+22,.72);
-  // confetti
   const r=rng(777),cols=["#ef4444","#f59e0b","#22c55e","#38bdf8","#f472b6","#fde68a"];
   for(let i=0;i<46;i++){ctx.save();ctx.translate(90+r()*(W-180),y-92+r()*168);
    ctx.rotate(r()*Math.PI);ctx.globalAlpha=.75;ctx.fillStyle=cols[i%cols.length];
@@ -1273,14 +1425,15 @@ function ellipsizeLine(line,maxWidth){
 }
 function fitLines(text,maxWidth,baseSize,maxLines,minSize,maxHeight,lineExtra){
  let size=baseSize,lines=[];
+ const fontFam=getMainFont();
  while(true){
-  ctx.font="400 "+Math.round(size)+"px Pyidaungsu,'Myanmar Text',sans-serif";
+  ctx.font="400 "+Math.round(size)+"px "+fontFam;
   lines=wrapText(text,maxWidth);
   const fitsH=!maxHeight||lines.length*(size+(lineExtra||26))<=maxHeight;
   if((lines.length<=maxLines&&fitsH)||size<=minSize)break;
   size=Math.max(minSize,size-2);
  }
- ctx.font="400 "+Math.round(size)+"px Pyidaungsu,'Myanmar Text',sans-serif";
+ ctx.font="400 "+Math.round(size)+"px "+fontFam;
  let truncated=false;
  if(lines.length>maxLines){truncated=true;lines=lines.slice(0,maxLines);}
  if(maxHeight){
@@ -1297,12 +1450,13 @@ function fitOneLineText(text,maxWidth,baseSize,weight){
 }
 function fitOneLine(text,maxWidth,baseSize,weight){
  let size=baseSize;
+ const fontFam=getMainFont();
  while(size>22){
-  ctx.font=weight+" "+Math.round(size)+"px Pyidaungsu,'Myanmar Text',sans-serif";
+  ctx.font=weight+" "+Math.round(size)+"px "+fontFam;
   if(ctx.measureText(text).width<=maxWidth)break;
   size-=2;
  }
- ctx.font=weight+" "+Math.round(size)+"px Pyidaungsu,'Myanmar Text',sans-serif";
+ ctx.font=weight+" "+Math.round(size)+"px "+fontFam;
  return size;
 }
 function drawFrameMode(){
@@ -1315,33 +1469,27 @@ function drawFrameMode(){
  g.addColorStop(0,f.c1);g.addColorStop(.55,f.c2);g.addColorStop(1,f.c3);
  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
  drawDeco(f);
- // outer velvet panel — nearly full canvas so the photo can be huge
  ctx.save();ctx.shadowColor="rgba(0,0,0,.65)";ctx.shadowBlur=36;ctx.shadowOffsetY=10;
  const pg=ctx.createLinearGradient(0,20,0,H-52);
  pg.addColorStop(0,hexA(f.c3,.94));pg.addColorStop(.5,hexA(f.c2,.97));pg.addColorStop(1,hexA(f.c1,.98));
  ctx.fillStyle=pg;ctx.beginPath();ctx.roundRect(26,18,W-52,H-70,24);ctx.fill();ctx.restore();
- // ornate multi-layer gold frame (edges only)
  ctx.strokeStyle=goldGrad(0,18,W,H-52,f);ctx.lineWidth=14;
  ctx.beginPath();ctx.roundRect(34,26,W-68,H-86,20);ctx.stroke();
  ctx.lineWidth=3.5;ctx.beginPath();ctx.roundRect(54,46,W-108,H-126,15);ctx.stroke();
  ctx.lineWidth=2;ctx.globalAlpha=.8;ctx.beginPath();ctx.roundRect(63,55,W-126,H-144,12);ctx.stroke();ctx.globalAlpha=1;
  for(const[x,y,sx,sy]of[[34,26,1,1],[W-34,26,-1,1],[34,H-60,1,-1],[W-34,H-60,-1,-1]])
   cornerFlourish(x,y,sx,sy,f);
- // compact title band (top ~120px only)
  drawLeafCluster(84,62,.72,1);drawLeafCluster(W-84,62,.72,-1);
  drawBow(W/2,50,.62,f.ribbon,f.accent);
  ctx.textAlign="center";
- ctx.shadowColor="rgba(0,0,0,.85)";ctx.shadowBlur=14;ctx.shadowOffsetY=4;
  const tg=ctx.createLinearGradient(0,58,0,132);
  tg.addColorStop(0,"#ffffff");tg.addColorStop(.55,f.accent2);tg.addColorStop(1,f.accent);
  ctx.fillStyle=tg;
- ctx.font="700 "+Math.round(54*scale)+"px Pyidaungsu,'Myanmar Text',sans-serif";
+ ctx.font="700 "+Math.round(54*scale)+"px "+getMainFont();
  const titleLine=wrapText(occ.title,W-260)[0]||occ.title;
- outlinedText(titleLine,W/2,104,7);
- ctx.fillStyle=f.accent2;ctx.font="italic 700 29px Georgia,serif";
- outlinedText(occ.sub,W/2,140,5);
- ctx.shadowBlur=0;ctx.shadowOffsetY=0;
- // PHOTO — fills most of the frame (948x1038 at 4:5; adapts to 1:1 / 9:16)
+ styledText(titleLine,W/2,104,7,{isTitle:true,theme:f});
+ ctx.fillStyle=f.accent2;ctx.font="italic 700 29px "+getSubFont();
+ styledText(occ.sub,W/2,140,5,{theme:f});
  const px=66,py=152,pw=W-132,ph=H-312;
  ctx.save();ctx.shadowColor="rgba(0,0,0,.7)";ctx.shadowBlur=26;ctx.shadowOffsetY=8;
  ctx.fillStyle="#0a0a12";ctx.beginPath();ctx.roundRect(px,py,pw,ph,16);ctx.fill();ctx.restore();
@@ -1355,8 +1503,8 @@ function drawFrameMode(){
   const dy=Number($("photoY").value)/50*maxY;
   ctx.drawImage(img,px+(pw-dw)/2+dx,py+(ph-dh)/2+dy,dw,dh);
   const vg=ctx.createLinearGradient(0,py,0,py+ph);
-  vg.addColorStop(0,"rgba(0,0,0,.10)");vg.addColorStop(.18,"rgba(0,0,0,0)");
-  vg.addColorStop(.74,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(0,0,0,.62)");
+  vg.addColorStop(0,"rgba(0,0,0,.08)");vg.addColorStop(.18,"rgba(0,0,0,0)");
+  vg.addColorStop(.72,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(0,0,0,.55)");
   ctx.fillStyle=vg;ctx.fillRect(px,py,pw,ph);
  }else{
   const ig=ctx.createRadialGradient(W/2,py+ph*.36,60,W/2,py+ph/2,640);
@@ -1365,30 +1513,26 @@ function drawFrameMode(){
   ctx.fillStyle="rgba(255,255,255,.92)";
   ctx.beginPath();ctx.arc(W/2,py+ph*.34,118,0,7);ctx.fill();
   ctx.beginPath();ctx.ellipse(W/2,py+ph*.72,220,150,0,Math.PI,0);ctx.fill();
-  ctx.font="700 52px Pyidaungsu,'Myanmar Text',sans-serif";ctx.fillStyle="#ffffff";
+  ctx.font="700 52px "+getMainFont();ctx.fillStyle="#ffffff";
   ctx.shadowColor="rgba(0,0,0,.8)";ctx.shadowBlur=12;
   ctx.fillText("ဓာတ်ပုံ ထည့်ပါ",W/2,py+ph-56);ctx.shadowBlur=0;
  }
  ctx.restore();
- // message overlay on photo bottom (compact, gradient-backed)
  const recipient=$("recipient").value.trim();
  const sender=$("sender").value.trim();
  const fit=fitLines($("message").value.trim(),W-300,36*scale,7,16,Math.round(ph*.45),12);
  const msgLines=fit.lines;
- const lineH=Math.round(fit.size+12);
+ const lineH=Math.round(fit.size+14);
  let lines=(recipient?1:0)+msgLines.length+(sender?1:0);
- let my=py+ph-34-(lines-1)*lineH;
+ let my=py+ph-36-(lines-1)*lineH;
  ctx.textAlign="center";
- ctx.shadowColor="rgba(0,0,0,.9)";ctx.shadowBlur=14;ctx.shadowOffsetY=4;
  if(recipient){ctx.fillStyle=color;
-  outlinedText(fitOneLineText(recipient,W-260,38*scale,"700"),W/2,my,7);my+=lineH;}
+  styledText(fitOneLineText(recipient,W-260,38*scale,"700"),W/2,my,6,{theme:f});my+=lineH;}
  ctx.fillStyle=color;
- ctx.font="400 "+Math.round(fit.size)+"px Pyidaungsu,'Myanmar Text',sans-serif";
- for(const line of msgLines){outlinedText(line,W/2,my,7);my+=lineH;}
+ ctx.font="400 "+Math.round(fit.size)+"px "+getMainFont();
+ for(const line of msgLines){styledText(line,W/2,my,6,{theme:f});my+=lineH;}
  if(sender){ctx.fillStyle=f.accent2;
-  outlinedText(fitOneLineText("— "+sender,W-260,38*scale,"700"),W/2,my,7);}
- ctx.shadowBlur=0;ctx.shadowOffsetY=0;
- // photo gold border + edge decorations overlapping photo corners/sides only
+  styledText(fitOneLineText("— "+sender,W-260,38*scale,"700"),W/2,my,6,{theme:f});}
  ctx.strokeStyle=goldGrad(px,py,px+pw,py+ph,f);ctx.lineWidth=8;
  ctx.beginPath();ctx.roundRect(px,py,pw,ph,16);ctx.stroke();
  ctx.lineWidth=2.5;ctx.beginPath();ctx.roundRect(px-11,py-11,pw+22,ph+22,22);ctx.stroke();
@@ -1405,19 +1549,16 @@ function drawFrameMode(){
   drawFlower(px+6,290,32,fc,"#d4af37");
   drawFlower(px+pw-6,290,32,fc,"#d4af37");
  }
- // bottom decorations — scaled down into the strip below the photo, edges overlapping
  ctx.save();
  ctx.translate(W/2,H-62);ctx.scale(.52,.52);ctx.translate(-W/2,-(H-62));
  frameBottomDeco(f);
  ctx.restore();
- // footer small, below frame
  ctx.font="400 20px Pyidaungsu,'Myanmar Text',sans-serif";
- ctx.fillStyle="rgba(255,255,255,.72)";ctx.textAlign="center";
+ ctx.fillStyle="rgba(255,255,255,.78)";ctx.textAlign="center";
  ctx.shadowColor="rgba(0,0,0,.8)";ctx.shadowBlur=6;
  ctx.fillText("TIP LAB mm · tiplabmm.github.io · CC BY-NC-SA 4.0",W/2,H-18);
  ctx.shadowBlur=0;
 }
-
 
 function draw(){
  applyAccent();
@@ -1431,58 +1572,59 @@ function draw(){
  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
  const bgImg=state.bg>=0?bgImages[state.bg]:null;
  const hasBg=!!(bgImg&&bgImg.complete&&bgImg.naturalWidth);
- const dim=Number($("bgDim").value)/100;      // 0..1 overlay darkness
- const blurPx=Number($("bgBlur").value);       // 0..20 blur amount
+ const dim=Number($("bgDim").value)/100;
+ const blurPx=Number($("bgBlur").value);
+ const panelA=Math.min(Math.max(Number($("panelAlpha").value)||0,0),80)/100;
  if(hasBg){
   drawBgPhoto(bgImg,blurPx);
-  // strong dark overlay, darkest at top/bottom where text sits
+  // Subtle overlay so the background photo shines through vibrantly
   const ov=ctx.createLinearGradient(0,0,0,H);
-  ov.addColorStop(0,"rgba(2,6,18,"+(dim*.88).toFixed(3)+")");
-  ov.addColorStop(.45,"rgba(2,6,18,"+(dim*.68).toFixed(3)+")");
-  ov.addColorStop(1,"rgba(2,6,18,"+(dim*.95).toFixed(3)+")");
+  ov.addColorStop(0,"rgba(2,6,18,"+(dim*.42).toFixed(3)+")");
+  ov.addColorStop(.45,"rgba(2,6,18,"+(dim*.22).toFixed(3)+")");
+  ov.addColorStop(1,"rgba(2,6,18,"+(dim*.48).toFixed(3)+")");
   ctx.fillStyle=ov;ctx.fillRect(0,0,W,H);
-  // extra centre darkening behind the text block
-  const rg2=ctx.createRadialGradient(W/2,H*.52,80,W/2,H*.52,H*.62);
-  rg2.addColorStop(0,"rgba(2,6,18,"+(dim*.38).toFixed(3)+")");
-  rg2.addColorStop(1,"rgba(2,6,18,0)");
-  ctx.fillStyle=rg2;ctx.fillRect(0,0,W,H);
  }else drawDeco(theme);
- // elegant glass panel behind text
- ctx.save();
- if(hasBg){const pg=ctx.createLinearGradient(0,150,0,H-180);
-  pg.addColorStop(0,"rgba(4,10,26,"+(0.42+dim*.38).toFixed(3)+")");
-  pg.addColorStop(1,"rgba(4,10,26,"+(0.52+dim*.38).toFixed(3)+")");
-  ctx.fillStyle=pg;
-  ctx.shadowColor="rgba(0,0,0,.6)";ctx.shadowBlur=36;ctx.shadowOffsetY=10;
- }else ctx.fillStyle="rgba(0,0,0,.20)";
- ctx.strokeStyle=hexA(theme.accent,hasBg?.55:.38);ctx.lineWidth=2;
+ // Glass panel behind text (respects panelAlpha slider down to 0% completely transparent)
  const panelTop=Math.round(H*.111),panelBot=H-Math.round(H*.133);
- ctx.beginPath();ctx.roundRect(96,panelTop,W-192,panelBot-panelTop,34);ctx.fill();ctx.shadowBlur=0;ctx.shadowOffsetY=0;ctx.stroke();
- ctx.strokeStyle=hexA(theme.accent2,.16);ctx.beginPath();ctx.roundRect(110,panelTop+14,W-220,panelBot-panelTop-28,26);ctx.stroke();
+ ctx.save();
+ if(panelA>0.01){
+  if(hasBg){const pg=ctx.createLinearGradient(0,panelTop,0,panelBot);
+   pg.addColorStop(0,"rgba(4,10,26,"+(panelA*0.85).toFixed(3)+")");
+   pg.addColorStop(1,"rgba(4,10,26,"+Math.min(panelA+.06,.86).toFixed(3)+")");
+   ctx.fillStyle=pg;
+  }else ctx.fillStyle="rgba(0,0,0,"+Math.min(panelA*.7,.5).toFixed(3)+")";
+  ctx.beginPath();ctx.roundRect(96,panelTop,W-192,panelBot-panelTop,34);ctx.fill();
+ }
+ ctx.strokeStyle=hexA(theme.accent,hasBg?.55:.38);ctx.lineWidth=2;
+ ctx.beginPath();ctx.roundRect(96,panelTop,W-192,panelBot-panelTop,34);ctx.stroke();
+ ctx.strokeStyle=hexA(theme.accent2,.18);ctx.beginPath();ctx.roundRect(110,panelTop+14,W-220,panelBot-panelTop-28,26);ctx.stroke();
  ctx.restore();
  ornateFrame(theme);
  const scale=Number($("fontSize").value)/100;
  const color=$("fontColor").value;
  ctx.textAlign="center";
- ctx.shadowColor="rgba(0,0,0,.85)";ctx.shadowBlur=18;ctx.shadowOffsetY=5;
- const vs=Math.min(1.18,Math.max(.78,H/1350)); // vertical spacing factor per size
+ const vs=Math.min(1.18,Math.max(.78,H/1350));
  let y=Math.round(252*H/1350);
  const recipient=$("recipient").value.trim();
  if(recipient){
   ctx.fillStyle=color;
-  outlinedText(fitOneLineText(recipient,W-280,46*scale,"700"),W/2,y,7);y+=Math.round(84*vs);
+  styledText(fitOneLineText(recipient,W-280,46*scale,"700"),W/2,y,6,{theme:theme});y+=Math.round(86*vs);
  }
- // gradient title with glow
+ // Gradient title
  const tg=ctx.createLinearGradient(0,y-80,0,y+30);
- tg.addColorStop(0,"#ffffff");tg.addColorStop(.55,theme.accent2);tg.addColorStop(1,theme.accent);
- ctx.fillStyle=tg;ctx.shadowColor=hexA(theme.accent,.75);ctx.shadowBlur=26;
+ if(state.textStyle==="minimal"){
+  tg.addColorStop(0,"#ffffff");tg.addColorStop(1,theme.accent2);
+ }else if(state.textStyle==="neon"){
+  tg.addColorStop(0,"#ffffff");tg.addColorStop(.5,theme.accent2);tg.addColorStop(1,"#ffffff");
+ }else{
+  tg.addColorStop(0,"#ffffff");tg.addColorStop(.55,theme.accent2);tg.addColorStop(1,theme.accent);
+ }
+ ctx.fillStyle=tg;
  const titleSize=fitOneLine(occ.title,W-230,86*scale,"700");
- outlinedText(occ.title,W/2,y,9);y+=Math.round((titleSize+20)*vs);
- ctx.shadowBlur=12;ctx.shadowColor="rgba(0,0,0,.5)";
+ styledText(occ.title,W/2,y,8,{isTitle:true,theme:theme});y+=Math.round((titleSize+22)*vs);
  ctx.fillStyle=theme.accent2;
- ctx.font="italic 700 46px Georgia,serif";
- outlinedText(occ.sub,W/2,y+4,7);y+=Math.round(76*vs);
- ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+ ctx.font="italic 700 46px "+getSubFont();
+ styledText(occ.sub,W/2,y+4,6,{theme:theme});y+=Math.round(78*vs);
  ornamentDivider(W/2,y-26,theme);y+=Math.round(34*vs);
  if(state.photo){
   const size=Math.round(360*Math.min(1.25,Math.max(.68,H/1350))),cx=W/2,cy=y+size/2;
@@ -1499,35 +1641,59 @@ function draw(){
    sparkle(cx+Math.cos(a)*(size/2+18),cy+Math.sin(a)*(size/2+18),i%3?8:13,theme.accent2,.95);}
   y+=size+Math.round(72*vs);
  }
- ctx.shadowColor="rgba(0,0,0,.85)";ctx.shadowBlur=16;ctx.shadowOffsetY=4;
  ctx.fillStyle=color;
  const maxMsgLines=state.photo?(H>1500?8:5):(H>1500?12:H<1200?9:10);
  const senderReserve=$("sender").value.trim()?Math.round(96*vs):Math.round(24*vs);
  const msgAvail=Math.max(60,panelBot-y-senderReserve);
- const fit=fitLines($("message").value.trim(),W-260,50*scale,maxMsgLines,20,msgAvail,26*vs);
- ctx.font="400 "+Math.round(fit.size)+"px Pyidaungsu,'Myanmar Text',sans-serif";
- for(const line of fit.lines){outlinedText(line,W/2,y,7);y+=Math.round((fit.size+26)*vs);}
+ const lineExtra=(state.textStyle==="ribbon"?36:26)*vs;
+ const fit=fitLines($("message").value.trim(),W-270,50*scale,maxMsgLines,20,msgAvail,lineExtra);
+ ctx.font="400 "+Math.round(fit.size)+"px "+getMainFont();
+ for(const line of fit.lines){styledText(line,W/2,y,6,{theme:theme});y+=Math.round(fit.size+lineExtra);}
  const sender=$("sender").value.trim();
  if(sender){
-  y+=24;ctx.fillStyle=theme.accent2;
-  outlinedText(fitOneLineText("— "+sender,W-280,48*scale,"700"),W/2,y,7);
+  y+=22;ctx.fillStyle=theme.accent2;
+  styledText(fitOneLineText("— "+sender,W-280,48*scale,"700"),W/2,y,6,{theme:theme});
  }
- ctx.shadowBlur=6;
  ctx.font="400 21px Pyidaungsu,'Myanmar Text',sans-serif";
- ctx.fillStyle="rgba(255,255,255,.72)";
+ ctx.fillStyle="rgba(255,255,255,.82)";
+ ctx.shadowColor="rgba(0,0,0,.8)";ctx.shadowBlur=6;
  ctx.fillText("TIP LAB mm · tiplabmm.github.io · CC BY-NC-SA 4.0",W/2,H-36);
  ctx.shadowBlur=0;ctx.shadowOffsetY=0;
 }
 
+function buildTextStyles(){
+ ["textStyles","wizTextStyles"].forEach(boxId=>{
+  const box=$(boxId);if(!box)return;
+  box.innerHTML="";
+  TEXT_STYLES.forEach(ts=>{
+   const b=document.createElement("button");
+   b.type="button";
+   b.className="tsBtn"+(state.textStyle===ts.id?" sel":"");
+   b.innerHTML=ts.name+"<small>"+ts.desc+"</small>";
+   b.onclick=()=>{state.textStyle=ts.id;buildTextStyles();draw();};
+   box.appendChild(b);
+  });
+ });
+}
+
 function buildThemes(){
  const box=$("themes");box.innerHTML="";
+ let lastGroup="";
  THEMES.forEach((t,i)=>{
+  const group=t.group||"မူရင်းဒီဇိုင်းများ";
+  if(group!==lastGroup){
+   const heading=document.createElement("div");
+   heading.className="themeGroup";
+   heading.textContent=group;
+   box.appendChild(heading);
+   lastGroup=group;
+  }
   const d=document.createElement("button");
   d.className="theme"+(i===state.theme?" sel":"");
   d.style.background="radial-gradient(circle at 78% 18%,"+t.accent2+"66,transparent 42%),radial-gradient(circle at 15% 85%,"+t.accent+"55,transparent 45%),linear-gradient(135deg,"+t.c1+","+t.c2+" 55%,"+t.c3+")";d.style.boxShadow="inset 0 0 0 2px "+t.accent+"88, inset 0 -18px 24px rgba(0,0,0,.35)";
   d.innerHTML="<span style=\"font-size:22px;bottom:27px\">"+t.icon+"</span><span>"+t.name+"</span>";
   d.setAttribute("aria-label",t.name);
-  d.onclick=()=>{state.theme=i;buildThemes();draw();};
+  d.onclick=()=>{state.theme=i;if(Number.isInteger(t.bg)){state.bg=t.bg;buildBgs();}buildThemes();draw();};
   box.appendChild(d);
  });
 }
@@ -1602,12 +1768,12 @@ function randomDesign(){
  const pick=n=>Math.floor(Math.random()*n);
  state.theme=pick(THEMES.length);
  state.frame=pick(FRAMES.length);
- state.bg=pick(PHOTOS.length+1)-1; // -1 = no photo background
- buildThemes();buildBgs();buildFrames();draw();
+ state.bg=pick(PHOTOS.length+1)-1;
+ state.textStyle=TEXT_STYLES[pick(TEXT_STYLES.length)].id;
+ buildThemes();buildBgs();buildFrames();buildTextStyles();draw();
  toast("ကျပန်း Design ရွေးပေးပြီးပါပြီ");
 }
 $("randomBtn").onclick=randomDesign;
-// localStorage autosave (form state only, never the photo file)
 const SAVE_KEY="tiplab-greeting-card-v1";
 let saveTimer=null;
 function scheduleSave(){
@@ -1621,16 +1787,15 @@ function resetAll(){
  clearTimeout(saveTimer);saveTimer=null;
  try{localStorage.removeItem(SAVE_KEY);}catch(e){}
  state.photo=null;$("photo").value="";
- state.suppressSave=true; // do not re-save defaults until next user edit
+ state.suppressSave=true;
  apply({});
  toast("အစကနေ ပြန်စပြီးပါပြီ");
 }
-// a genuine user edit ends reset suppression (download/share/link clicks do not)
 document.addEventListener("input",()=>{state.suppressSave=false;},true);
 document.addEventListener("change",()=>{state.suppressSave=false;},true);
 document.addEventListener("click",e=>{
  const id=e.target&&e.target.id;
- if(["resetBtn","downloadBtn","jpgBtn","shareBtn","linkBtn","copyBtn","videoBtn","videoDlBtn"].includes(id))return;
+ if(["resetBtn","downloadBtn","jpgBtn","shareBtn","linkBtn","copyBtn","videoBtn","videoDlBtn","gifBtn","gifDlBtn","wizGifBtn","wizVideoBtn","wizPngBtn","wizJpgBtn"].includes(id))return;
  if(e.target.closest&&e.target.closest("button"))state.suppressSave=false;
 },true);
 $("resetBtn").onclick=resetAll;
@@ -1638,24 +1803,32 @@ $("resetBtn").onclick=resetAll;
 function collect(){
  return {r:$("recipient").value,s:$("sender").value,o:$("occasion").value,
   m:$("message").value,t:state.theme,b:state.bg,f:$("fontSize").value,c:$("fontColor").value,
-  dm:$("bgDim").value,bl:$("bgBlur").value,md:state.mode,fr:state.frame,pz:$("photoZoom").value,px:$("photoX").value,py:$("photoY").value,sz:state.size,lg:wishLang};
+  dm:$("bgDim").value,bl:$("bgBlur").value,pa:$("panelAlpha").value,md:state.mode,fr:state.frame,
+  pz:$("photoZoom").value,px:$("photoX").value,py:$("photoY").value,sz:state.size,lg:wishLang,
+  ts:state.textStyle,ff:state.fontChoice};
 }
 function apply(d){
  $("recipient").value=d.r||"";$("sender").value=d.s||"";
  $("occasion").value=TEMPLATES[d.o]?d.o:"newyear";
- if(d.lg==="my"||d.lg==="en"||d.lg==="both")wishLang=d.lg; // old links have no lg: keep current choice
+ if(d.lg==="my"||d.lg==="en"||d.lg==="both")wishLang=d.lg;
  syncLangButtons();
  $("message").value=d.m||presetText($("occasion").value,0);
  state.theme=Math.min(Math.max(Number(d.t)||0,0),THEMES.length-1);
  state.bg=(d.b===undefined?0:Math.min(Math.max(Number(d.b),-1),PHOTOS.length-1));
  $("fontSize").value=d.f||100;$("fontColor").value=d.c||"#ffffff";
- $("bgDim").value=(d.dm===undefined?70:Math.min(Math.max(Number(d.dm)||0,0),100));
- $("bgBlur").value=(d.bl===undefined?8:Math.min(Math.max(Number(d.bl)||0,0),20));
+ $("bgDim").value=(d.dm===undefined?30:Math.min(Math.max(Number(d.dm)||0,0),100));
+ $("bgBlur").value=(d.bl===undefined?1:Math.min(Math.max(Number(d.bl)||0,0),20));
+ $("panelAlpha").value=(d.pa===undefined?10:Math.min(Math.max(Number(d.pa)||0,0),80));
  state.frame=Math.min(Math.max(Number(d.fr)||0,0),FRAMES.length-1);
+ state.textStyle=TEXT_STYLES.some(x=>x.id===d.ts)?d.ts:"sharp";
+ state.fontChoice=FONT_MAP[d.ff]?d.ff:"pyidaungsu";
+ if($("fontChoice"))$("fontChoice").value=state.fontChoice;
+ if($("wizFontChoice"))$("wizFontChoice").value=state.fontChoice;
  $("photoZoom").value=(d.pz===undefined?115:Math.min(Math.max(Number(d.pz)||115,100),300));
  $("photoX").value=(d.px===undefined?0:Math.min(Math.max(Number(d.px)||0,-50),50));
  $("photoY").value=(d.py===undefined?0:Math.min(Math.max(Number(d.py)||0,-50),50));
- buildThemes();buildBgs();buildFrames();buildPresets();setSize(SIZES[d.sz]?d.sz:"45");setMode(d.md==="frame"?"frame":"card");
+ buildThemes();buildBgs();buildFrames();buildPresets();buildTextStyles();
+ setSize(SIZES[d.sz]?d.sz:"45");setMode(d.md==="frame"?"frame":"card");
 }
 function encodeData(d){
  const bytes=new TextEncoder().encode(JSON.stringify(d));
@@ -1670,10 +1843,10 @@ function decodeData(str){
 }
 
 $("occasion").addEventListener("change",e=>setOccasion(e.target.value));
-["recipient","sender","message","fontSize","fontColor","bgDim","bgBlur","photoZoom","photoX","photoY"].forEach(id=>
+$("fontChoice").addEventListener("change",e=>{state.fontChoice=e.target.value;if($("wizFontChoice"))$("wizFontChoice").value=e.target.value;ensureFonts();});
+["recipient","sender","message","fontSize","fontColor","bgDim","bgBlur","panelAlpha","photoZoom","photoX","photoY"].forEach(id=>
  $(id).addEventListener("input",draw));
 
-// drag photo to reposition (frame mode)
 (function(){
  let drag=null;
  canvas.addEventListener("pointerdown",e=>{
@@ -1710,7 +1883,11 @@ async function ensureFonts(){
   if(document.fonts){
    await Promise.all([
     document.fonts.load("700 50px Pyidaungsu","မင်္ဂလာပါ"),
-    document.fonts.load("400 50px Pyidaungsu","မင်္ဂလာပါ")
+    document.fonts.load("400 50px Pyidaungsu","မင်္ဂလာပါ"),
+    document.fonts.load("700 50px 'Noto Sans Myanmar'","မင်္ဂလာပါ"),
+    document.fonts.load("400 50px 'Noto Sans Myanmar'","မင်္ဂလာပါ"),
+    document.fonts.load("italic 700 40px 'Playfair Display'","Happy New Year"),
+    document.fonts.load("600 40px Poppins","Happy New Year")
    ]).catch(()=>{});
    await document.fonts.ready;
   }
@@ -1744,7 +1921,7 @@ $("shareBtn").onclick=async()=>{
   }else if(navigator.share){
    await navigator.share({title:"နှုတ်ခွန်းဆက် Card",text:TEMPLATES[$("occasion").value].title,url:location.href});
   }else{downloadPNG();toast("Share မရသောကြောင့် ပုံ download လုပ်ပေးထားပါသည်");}
- }catch(e){/* user cancelled */}
+ }catch(e){}
 };
 
 function makeLink(){
@@ -1766,7 +1943,6 @@ $("copyBtn").onclick=async()=>{
 };
 $("ownBtn").onclick=()=>{location.hash="";state.viewOnly=false;document.body.classList.remove("viewOnly");$("ownBtn").style.display="none";draw();};
 
-// ===== Animated video export (6s, canvas.captureStream + MediaRecorder) =====
 const MM_NUM=["၀","၁","၂","၃","၄","၅","၆","၇","၈","၉"];
 const mmNum=n=>String(n).replace(/[0-9]/g,d=>MM_NUM[+d]);
 let videoBusy=false;
@@ -1827,19 +2003,18 @@ function drawEffect(c2,deco,theme,P,t,dt,bursts){
     c2.beginPath();c2.moveTo(b.x+Math.cos(ang)*rad*.55,b.y+Math.sin(ang)*rad*.55+age*age*26);
     c2.lineTo(b.x+Math.cos(ang)*rad,b.y+Math.sin(ang)*rad+age*age*26);c2.stroke();
     c2.beginPath();c2.arc(b.x+Math.cos(ang)*rad,b.y+Math.sin(ang)*rad+age*age*26,3.6,0,7);c2.fill();}}
-  // gentle gold dust under fireworks
   c2.fillStyle=acc2;
   for(let i=0;i<36;i++){const x=(i*173+t*22)%W,y=(i*311+Math.sin(t+i)*30+H)%H;
    c2.globalAlpha=.25+.45*Math.abs(Math.sin(t*1.7+i));
    c2.beginPath();c2.arc(x,y,2.2,0,7);c2.fill();}
- }else{ // stars / bokeh / mandala / fallback: twinkling sparkles + gold dust
+ }else{
   for(const p of P){p.y-=p.s*.32;p.x+=Math.sin(t*.8+p.ph)*.45;
    if(p.y<-16){p.y=H+16;p.x=Math.random()*W;}
    const tw=.3+.7*Math.abs(Math.sin(t*1.9+p.ph));
    c2.globalAlpha=tw*.85;c2.fillStyle=(p.r>4.6?acc2:acc);
    const sz=p.r*(deco==="bokeh"?2.6:1.5);
    c2.beginPath();c2.arc(p.x,p.y,sz,0,7);c2.fill();
-   if(deco!=="bokeh"&&p.r>5.2){ // 4-point sparkle
+   if(deco!=="bokeh"&&p.r>5.2){
     c2.globalAlpha=tw;c2.strokeStyle=acc2;c2.lineWidth=2;c2.lineCap="round";
     const L=sz*3.4;c2.beginPath();
     c2.moveTo(p.x-L,p.y);c2.lineTo(p.x+L,p.y);c2.moveTo(p.x,p.y-L);c2.lineTo(p.x,p.y+L);c2.stroke();}}
@@ -1859,7 +2034,6 @@ async function exportAnimatedVideo(){
  const origLabel=btn.textContent;
  try{
   await ensureFonts();draw();
-  // snapshot of the finished static card
   const snap=document.createElement("canvas");snap.width=W;snap.height=H;
   snap.getContext("2d").drawImage(canvas,0,0);
   const rec=document.createElement("canvas");rec.width=W;rec.height=H;
@@ -1880,13 +2054,10 @@ async function exportAnimatedVideo(){
     const shown=Math.min(DUR,Math.floor(t)+1);
     if(shown!==lastShown){lastShown=shown;
      btn.textContent="🎬 ထုတ်နေပါတယ်… "+mmNum(shown)+"/"+mmNum(DUR)+" စက္ကန့်";}
-    // Ken Burns slow zoom 1.00 -> 1.05
     const z=1+0.05*Math.min(1,t/DUR),dw=W*z,dh=H*z;
     c2.drawImage(snap,(W-dw)/2,(H-dh)/2,dw,dh);
-    // gentle fade-in veil over first 0.9s
     if(t<0.9){c2.fillStyle="rgba(4,8,20,"+(0.38*(1-t/0.9)).toFixed(3)+")";c2.fillRect(0,0,W,H);}
     drawEffect(c2,deco,theme,P,t,dt,bursts);
-    // soft fade-out at the very end
     if(t>DUR-0.45){c2.fillStyle="rgba(4,8,20,"+(0.30*(t-(DUR-0.45))/0.45).toFixed(3)+")";c2.fillRect(0,0,W,H);}
     if(t<DUR)requestAnimationFrame(frame);else resolve();
    };
@@ -1894,8 +2065,6 @@ async function exportAnimatedVideo(){
   });
   mr.stop();await done;
   const blob=new Blob(chunks,{type:pick.mime.split(";")[0]});
-  // Show the finished video in the page first; download only when tapped
-  // (mobile browsers handle direct downloads poorly).
   if(lastVideoURL)URL.revokeObjectURL(lastVideoURL);
   lastVideoURL=URL.createObjectURL(blob);
   lastVideoName=exportName(pick.ext);
@@ -1918,7 +2087,7 @@ async function exportAnimatedVideo(){
   note.textContent="Video ထုတ်ရာတွင် အမှား ဖြစ်သွားပါသည်။ ထပ်စမ်းကြည့်ပါ။";
  }finally{
   btn.disabled=false;btn.textContent=origLabel;videoBusy=false;
-  draw(); // restore normal static preview
+  draw();
  }
 }
 $("videoBtn").onclick=exportAnimatedVideo;
@@ -1930,11 +2099,220 @@ $("videoDlBtn").onclick=()=>{
  toast("Video download စတင်ပါပြီ");
 };
 
+function gifBuildPaletteAndLUT(rgba){
+ const hist=new Map();
+ for(let i=0;i<rgba.length;i+=4*3){
+  const r=rgba[i],g=rgba[i+1],b=rgba[i+2];
+  const key=((r>>3)<<10)|((g>>3)<<5)|(b>>3);
+  let e=hist.get(key);
+  if(!e){e=[0,0,0,0];hist.set(key,e);}
+  e[0]++;e[1]+=r;e[2]+=g;e[3]+=b;
+ }
+ let colors=[];
+ hist.forEach(e=>colors.push({r:e[1]/e[0],g:e[2]/e[0],b:e[3]/e[0],n:e[0]}));
+ if(!colors.length)colors=[{r:0,g:0,b:0,n:1}];
+ const boxOf=list=>{
+  let r0=255,r1=0,g0=255,g1=0,b0=255,b1=0,n=0;
+  for(const c of list){if(c.r<r0)r0=c.r;if(c.r>r1)r1=c.r;if(c.g<g0)g0=c.g;if(c.g>g1)g1=c.g;if(c.b<b0)b0=c.b;if(c.b>b1)b1=c.b;n+=c.n;}
+  return{list:list,n:n,range:Math.max(r1-r0,g1-g0,b1-b0),dr:r1-r0,dg:g1-g0,db:b1-b0};
+ };
+ let boxes=[boxOf(colors)];
+ while(boxes.length<255){
+  let bi=-1,bs=-1;
+  for(let i=0;i<boxes.length;i++){
+   if(boxes[i].list.length<2||boxes[i].range<=0)continue;
+   const sc=boxes[i].range*Math.sqrt(boxes[i].n);
+   if(sc>bs){bs=sc;bi=i;}
+  }
+  if(bi<0)break;
+  const box=boxes.splice(bi,1)[0];
+  const ch=(box.dr>=box.dg&&box.dr>=box.db)?"r":(box.dg>=box.db?"g":"b");
+  box.list.sort((a,b)=>a[ch]-b[ch]);
+  let acc=0,cut=box.list.length-1;
+  for(let i=0;i<box.list.length;i++){acc+=box.list[i].n;if(acc>=box.n/2){cut=Math.max(1,Math.min(i+1,box.list.length-1));break;}}
+  boxes.push(boxOf(box.list.slice(0,cut)),boxOf(box.list.slice(cut)));
+ }
+ const palette=[[0,0,0]];
+ for(const box of boxes){
+  let r=0,g=0,b=0;
+  for(const c of box.list){r+=c.r*c.n;g+=c.g*c.n;b+=c.b*c.n;}
+  palette.push([Math.round(r/box.n),Math.round(g/box.n),Math.round(b/box.n)]);
+ }
+ while(palette.length<256)palette.push([0,0,0]);
+ const lut=new Uint8Array(32768);
+ for(let i=0;i<32768;i++){
+  const r=((i>>10)&31)*255/31,g=((i>>5)&31)*255/31,b=(i&31)*255/31;
+  let best=1,bd=Infinity;
+  for(let j=1;j<palette.length;j++){
+   const dr=r-palette[j][0],dg=g-palette[j][1],db=b-palette[j][2];
+   const d=dr*dr*3+dg*dg*4+db*db*2;
+   if(d<bd){bd=d;best=j;if(d===0)break;}
+  }
+  lut[i]=best;
+ }
+ return{palette:palette,lut:lut};
+}
+function gifLzwEncode(indices){
+ const out=[];let bitBuf=0,bitCnt=0;
+ const CLEAR=256,EOI=257;
+ let codeSize=9,nextCode=258;
+ let dict=new Int32Array(1<<20).fill(-1);
+ const emit=code=>{
+  bitBuf|=code<<bitCnt;bitCnt+=codeSize;
+  while(bitCnt>=8){out.push(bitBuf&255);bitBuf>>=8;bitCnt-=8;}
+ };
+ emit(CLEAR);
+ let prev=indices[0];
+ for(let i=1;i<indices.length;i++){
+  const k=indices[i],key=(prev<<8)|k;
+  const hit=dict[key];
+  if(hit>=0){prev=hit;continue;}
+  emit(prev);
+  if(nextCode<4096){
+   dict[key]=nextCode;nextCode++;
+   if(nextCode>(1<<codeSize)&&codeSize<12)codeSize++;
+  }else{
+   emit(CLEAR);dict.fill(-1);codeSize=9;nextCode=258;
+  }
+  prev=k;
+ }
+ emit(prev);emit(EOI);
+ if(bitCnt>0)out.push(bitBuf&255);
+ return out;
+}
+function gifHeaderBytes(w,h,palette){
+ const b=[];
+ const pushStr=s=>{for(let i=0;i<s.length;i++)b.push(s.charCodeAt(i));};
+ pushStr("GIF89a");
+ b.push(w&255,(w>>8)&255,h&255,(h>>8)&255,0xF7,0,0);
+ for(let i=0;i<256;i++)b.push(palette[i][0],palette[i][1],palette[i][2]);
+ b.push(0x21,0xFF,11);pushStr("NETSCAPE2.0");b.push(3,1,0,0,0);
+ return b;
+}
+function gifFrameBytes(indices,w,h,delayCs,transparent){
+ const b=[0x21,0xF9,4,transparent?0x05:0x04,delayCs&255,(delayCs>>8)&255,0,0,
+  0x2C,0,0,0,0,w&255,(w>>8)&255,h&255,(h>>8)&255,0,8];
+ const data=gifLzwEncode(indices);
+ for(let i=0;i<data.length;i+=255){
+  const n=Math.min(255,data.length-i);
+  b.push(n);
+  for(let j=0;j<n;j++)b.push(data[i+j]);
+ }
+ b.push(0);
+ return b;
+}
 
-// ===== Easy Wizard mode (same state as advanced editor) =====
+let gifBusy=false;
+let lastGifURL=null,lastGifName="greeting-card.gif";
+function gifSetProgress(pct,label){
+ const w1=$("gifProgressWrap"),b1=$("gifProgressBar");
+ const w2=$("wizGifProgressWrap"),b2=$("wizGifProgressBar"),n2=$("wizGifNote");
+ if(w1)w1.style.display=pct===null?"none":"block";
+ if(w2)w2.style.display=pct===null?"none":"block";
+ if(pct!==null){
+  if(b1)b1.style.width=pct+"%";
+  if(b2)b2.style.width=pct+"%";
+  if(n2){n2.style.display="block";n2.textContent=label||"";}
+ }
+}
+async function exportAnimatedGif(){
+ if(gifBusy)return;
+ if(videoBusy){toast("Video ထုတ်နေတုန်း ခဏ စောင့်ပါ");return;}
+ const btn=$("gifBtn"),wizBtn=$("wizGifBtn"),note=$("gifNote");
+ const origLabel=btn.textContent,origWizLabel=wizBtn?wizBtn.textContent:"";
+ gifBusy=true;btn.disabled=true;if(wizBtn)wizBtn.disabled=true;
+ const setLabel=t=>{btn.textContent=t;if(wizBtn)wizBtn.textContent=t;};
+ try{
+  setLabel("🖼️ GIF ထုတ်နေပါတယ်… ၀%");
+  gifSetProgress(2,"GIF ထုတ်နေပါတယ်… ၀%");
+  await ensureFonts();draw();
+  const snap=document.createElement("canvas");snap.width=W;snap.height=H;
+  snap.getContext("2d").drawImage(canvas,0,0);
+  const scale=Math.min(540/W,800/H);
+  const gw=Math.max(2,Math.round(W*scale)),gh=Math.max(2,Math.round(H*scale));
+  const rec=document.createElement("canvas");rec.width=gw;rec.height=gh;
+  const c2=rec.getContext("2d",{willReadFrequently:true});
+  const theme=state.mode==="frame"?FRAMES[state.frame]:THEMES[state.theme];
+  const deco=theme.deco||"stars";
+  const P=makeParticles(deco,theme),bursts=[];
+  const FRAMES_CNT=40,FPS=10,DELAY_CS=10;
+  const renderFrame=f=>{
+   const t=f/FPS;
+   c2.setTransform(1,0,0,1,0,0);
+   c2.clearRect(0,0,gw,gh);
+   c2.setTransform(gw/W,0,0,gh/H,0,0);
+   c2.drawImage(snap,0,0);
+   drawEffect(c2,deco,theme,P,t,1/FPS,bursts);
+   c2.setTransform(1,0,0,1,0,0);
+   return c2.getImageData(0,0,gw,gh).data;
+  };
+  const first=renderFrame(0);
+  gifSetProgress(6,"GIF အရောင် စီစဉ်နေပါတယ်…");
+  await new Promise(r=>setTimeout(r,0));
+  const built=gifBuildPaletteAndLUT(first);
+  const palette=built.palette,lut=built.lut;
+  const chunks=[new Uint8Array(gifHeaderBytes(gw,gh,palette))];
+  let prevRGBA=null;
+  for(let f=0;f<FRAMES_CNT;f++){
+   const rgba=f===0?first:renderFrame(f);
+   const indices=new Uint8Array(gw*gh);
+   if(f===0){
+    for(let i=0,p=0;i<rgba.length;i+=4,p++)
+     indices[p]=lut[((rgba[i]>>3)<<10)|((rgba[i+1]>>3)<<5)|(rgba[i+2]>>3)];
+   }else{
+    for(let i=0,p=0;i<rgba.length;i+=4,p++){
+     if(rgba[i]===prevRGBA[i]&&rgba[i+1]===prevRGBA[i+1]&&rgba[i+2]===prevRGBA[i+2])
+      indices[p]=0;
+     else
+      indices[p]=lut[((rgba[i]>>3)<<10)|((rgba[i+1]>>3)<<5)|(rgba[i+2]>>3)];
+    }
+   }
+   prevRGBA=new Uint8ClampedArray(rgba);
+   chunks.push(new Uint8Array(gifFrameBytes(indices,gw,gh,DELAY_CS,f>0)));
+   const pct=Math.round(6+92*(f+1)/FRAMES_CNT);
+   setLabel("🖼️ GIF ထုတ်နေပါတယ်… "+mmNum(pct)+"%");
+   gifSetProgress(pct,"GIF ထုတ်နေပါတယ်… "+mmNum(pct)+"% ("+mmNum(f+1)+"/"+mmNum(FRAMES_CNT)+" ပုံ)");
+   await new Promise(r=>setTimeout(r,0));
+  }
+  chunks.push(new Uint8Array([0x3B]));
+  const blob=new Blob(chunks,{type:"image/gif"});
+  if(lastGifURL)URL.revokeObjectURL(lastGifURL);
+  lastGifURL=URL.createObjectURL(blob);
+  lastGifName=exportName("gif");
+  const box=$("gifPreviewBox"),img=$("gifPreview");
+  img.src=lastGifURL;
+  box.style.display="block";
+  const mb=(blob.size/1048576).toFixed(1);
+  $("gifDlBtn").textContent="⬇️ GIF Download ဆွဲရန် ("+mb+" MB)";
+  const msg="GIF ထုတ်ပြီးပါပြီ — "+mmNum(gw)+"×"+mmNum(gh)+"၊ ၄ စက္ကန့် လည်ပတ်နေမည်၊ ဖိုင် "+mb+" MB။ အောက်က preview မှာ ကြည့်ပြီး Download ခလုတ်နှိပ်ပြီး သိမ်းပါ။ Messenger / Viber / Telegram တွင် ပုံကဲ့သို့ ပို့နိုင်ပါသည်။";
+  note.textContent=msg;
+  const n2=$("wizGifNote");
+  if(n2){n2.style.display="block";n2.textContent=msg;}
+  toast("GIF ထုတ်ပြီးပါပြီ — အောက်မှာ ကြည့်နိုင်ပါသည်");
+  box.scrollIntoView({behavior:"smooth",block:"center"});
+ }catch(e){
+  toast("GIF ထုတ်ရာတွင် အမှား ဖြစ်သွားပါသည်");
+  note.textContent="GIF ထုတ်ရာတွင် အမှား ဖြစ်သွားပါသည်။ ထပ်စမ်းကြည့်ပါ။ PNG/JPG ပုံနှင့် Animated Video တော့ ထုတ်နိုင်ပါသည်။";
+ }finally{
+  gifSetProgress(null);
+  btn.disabled=false;btn.textContent=origLabel;
+  if(wizBtn){wizBtn.disabled=false;wizBtn.textContent=origWizLabel;}
+  gifBusy=false;
+  draw();
+ }
+}
+$("gifBtn").onclick=exportAnimatedGif;
+$("gifDlBtn").onclick=()=>{
+ if(!lastGifURL){toast("GIF အရင် ထုတ်ပေးပါ");return;}
+ const a=document.createElement("a");
+ a.download=lastGifName;
+ a.href=lastGifURL;a.click();
+ toast("GIF download စတင်ပါပြီ");
+};
+
 const WIZ_TITLES=["အခါရွေးရန်","စာရွေးရန်","နာမည်များ","ပုံစံရွေးရန်","ဓာတ်ပုံ","အရွယ်အစား","ပြီးပါပြီ"];
 const WIZ_MM=["၁","၂","၃","၄","၅","၆","၇"];
-const WIZ_OPTIONAL=[2,4]; // names + photo steps can be skipped
+const WIZ_OPTIONAL=[2,4];
 let wizStep=0,wizBuilt=false,wizLastOccasion=null;
 function setUIMode(m){
  document.body.classList.toggle("wizardMode",m!=="advanced");
@@ -1955,7 +2333,8 @@ function wizGo(n,scroll){
  $("wizBackBtn").disabled=wizStep===0;
  $("wizNextBtn").style.display=wizStep===WIZ_TITLES.length-1?"none":"";
  $("wizSkipBtn").style.display=WIZ_OPTIONAL.includes(wizStep)?"":"none";
- if(wizStep===WIZ_TITLES.length-1)buildWizSummary();
+ document.body.classList.toggle("wizFinal",wizStep===WIZ_TITLES.length-1);
+ if(wizStep===WIZ_TITLES.length-1){buildWizSummary();draw();}
  if(scroll!==false&&document.body.classList.contains("wizardMode")&&!state.viewOnly){
   const panel=$("wizardPanel");
   if(panel&&panel.scrollIntoView)panel.scrollIntoView({behavior:"smooth",block:"start"});
@@ -1993,7 +2372,7 @@ function buildWizThemes(){
  const box=$("wizThemes");box.innerHTML="";
  THEMES.forEach((t,i)=>{
   const d=wizTile(box,"theme","<span style=\"font-size:22px;bottom:27px\">"+t.icon+"</span><span>"+t.name+"</span>",t.name,i===state.theme,()=>{
-   state.theme=i;buildThemes();draw();
+   state.theme=i;if(Number.isInteger(t.bg)){state.bg=t.bg;buildBgs();}buildThemes();draw();
   });
   d.style.background="radial-gradient(circle at 78% 18%,"+t.accent2+"66,transparent 42%),radial-gradient(circle at 15% 85%,"+t.accent+"55,transparent 45%),linear-gradient(135deg,"+t.c1+","+t.c2+" 55%,"+t.c3+")";
   d.style.boxShadow="inset 0 0 0 2px "+t.accent+"88, inset 0 -18px 24px rgba(0,0,0,.35)";
@@ -2029,11 +2408,13 @@ function occLabel(){
 function buildWizSummary(){
  const box=$("wizSummary");box.innerHTML="";
  const sizeLabel={"45":"4:5","11":"1:1","916":"9:16"}[state.size]||state.size;
+ const tsObj=TEXT_STYLES.find(x=>x.id===state.textStyle)||TEXT_STYLES[0];
  const chips=[
   ["🎉 "+occLabel(),0],
   ["💌 စာပြင်ရန်",1],
   ["✍️ "+($("recipient").value.trim()||"နာမည် မထည့်ထား"),2],
   ["🎨 "+(state.mode==="frame"?"Frame · "+FRAMES[state.frame].name:"Card · "+THEMES[state.theme].name),3],
+  ["✨ "+tsObj.name,3],
   ["📷 "+(state.photo?"ဓာတ်ပုံ ထည့်ထား":"ဓာတ်ပုံ မထည့်ထား"),4],
   ["📐 "+sizeLabel,5]
  ];
@@ -2044,16 +2425,14 @@ function buildWizSummary(){
 }
 function syncWizard(){
  if(!wizBuilt)return;
- // occasion changed (advanced select / setOccasion / apply / reset) -> rebuild dependent lists
  if(wizLastOccasion!==$("occasion").value){
   wizLastOccasion=$("occasion").value;
   buildWizOccasions();buildWizPresets();
  }
- // selection highlights (lightweight class toggles)
  const mark=(boxId,idx)=>{const box=$(boxId);if(!box)return;
   Array.from(box.children).forEach((el,i)=>el.classList.toggle("sel",i===idx));};
  mark("wizThemes",state.theme);
- mark("wizBgs",state.bg+1); // +1 for the "no photo" tile
+ mark("wizBgs",state.bg+1);
  mark("wizFrames",state.frame);
  Array.from($("wizPresets").children).forEach(el=>el.classList.toggle("sel",el.textContent===$("message").value));
  Array.from($("presets").children).forEach(el=>el.classList.toggle("sel",el.textContent===$("message").value));
@@ -2064,13 +2443,13 @@ function syncWizard(){
  $("wizSize11").classList.toggle("sel",state.size==="11");
  $("wizSize916").classList.toggle("sel",state.size==="916");
  $("wizPhotoRemove").style.display=state.photo?"":"none";
- // mirror field values unless the user is typing in the wizard field
  const mirror=(wizId,advId)=>{const w=$(wizId),a=$(advId);
   if(document.activeElement!==w&&w.value!==a.value)w.value=a.value;};
  mirror("wizRecipient","recipient");mirror("wizSender","sender");mirror("wizMessage","message");
- mirror("wizBgDim","bgDim");mirror("wizBgBlur","bgBlur");
+ mirror("wizBgDim","bgDim");mirror("wizBgBlur","bgBlur");mirror("wizPanelAlpha","panelAlpha");
  mirror("wizPhotoZoom","photoZoom");mirror("wizPhotoX","photoX");mirror("wizPhotoY","photoY");
  mirror("wizFontSize","fontSize");mirror("wizFontColor","fontColor");
+ if($("wizFontChoice")&&$("wizFontChoice").value!==state.fontChoice)$("wizFontChoice").value=state.fontChoice;
  if(wizStep===WIZ_TITLES.length-1)buildWizSummary();
 }
 function buildWizard(){
@@ -2081,14 +2460,15 @@ function buildWizard(){
  $("wizLangMy").onclick=()=>setWishLang("my");
  $("wizLangEn").onclick=()=>setWishLang("en");
  $("wizLangBoth").onclick=()=>setWishLang("both");
- buildWizOccasions();buildWizPresets();buildWizThemes();buildWizBgs();buildWizFrames();
+ buildWizOccasions();buildWizPresets();buildWizThemes();buildWizBgs();buildWizFrames();buildTextStyles();
  wizLastOccasion=$("occasion").value;
  const bindText=(wizId,advId)=>{$(wizId).addEventListener("input",e=>{$(advId).value=e.target.value;draw();});};
  bindText("wizRecipient","recipient");bindText("wizSender","sender");bindText("wizMessage","message");
  const bindRange=(wizId,advId)=>{$(wizId).addEventListener("input",e=>{$(advId).value=e.target.value;draw();});};
- bindRange("wizBgDim","bgDim");bindRange("wizBgBlur","bgBlur");
+ bindRange("wizBgDim","bgDim");bindRange("wizBgBlur","bgBlur");bindRange("wizPanelAlpha","panelAlpha");
  bindRange("wizPhotoZoom","photoZoom");bindRange("wizPhotoX","photoX");bindRange("wizPhotoY","photoY");
  bindRange("wizFontSize","fontSize");bindRange("wizFontColor","fontColor");
+ $("wizFontChoice").addEventListener("change",e=>{state.fontChoice=e.target.value;$("fontChoice").value=e.target.value;ensureFonts();});
  $("wizModeCard").onclick=()=>setMode("card");
  $("wizModeFrame").onclick=()=>setMode("frame");
  $("wizRandomBtn").onclick=randomDesign;
@@ -2105,6 +2485,7 @@ function buildWizard(){
  $("wizPngBtn").onclick=()=>$("downloadBtn").click();
  $("wizJpgBtn").onclick=()=>$("jpgBtn").click();
  $("wizVideoBtn").onclick=()=>$("videoBtn").click();
+ $("wizGifBtn").onclick=()=>$("gifBtn").click();
  $("wizShareBtn").onclick=()=>$("shareBtn").click();
  $("wizLinkBtn").onclick=()=>{$("linkBtn").click();
   const lb=$("linkBox");if(lb&&lb.scrollIntoView)lb.scrollIntoView({behavior:"smooth",block:"center"});};
@@ -2114,9 +2495,8 @@ function buildWizard(){
  syncWizard();
 }
 
-// init: recipient link view, restored autosave, or fresh editor
 (function init(){
- buildThemes();buildBgs();buildFrames();buildWizard();
+ buildThemes();buildBgs();buildFrames();buildTextStyles();buildWizard();
  try{if(localStorage.getItem("tiplab-greeting-ui")==="advanced")setUIMode("advanced");}catch(e){}
  const m=location.hash.match(/#d=([A-Za-z0-9\-_]+)/);
  if(m){
@@ -2128,7 +2508,7 @@ function buildWizard(){
    state.ready=true;
    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
    return;
-  }catch(e){state.viewOnly=false;/* fall through to editor */}
+  }catch(e){state.viewOnly=false;}
  }
  let restored=false;
  try{
